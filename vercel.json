@@ -139,8 +139,48 @@
       "permanent": true
     },
     {
-      "source": "/projects/:path*",
+      "source": "/projects/:slug(zewards|zewst)",
+      "destination": "/zewards-casestudy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug(zewards|zewst)/",
+      "destination": "/zewards-casestudy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/vara",
+      "destination": "/mblm-casestudy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/vara/",
+      "destination": "/mblm-casestudy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug(salams|mblm|unita|juno|snapflow|docsalot)",
+      "destination": "/:slug-casestudy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug(salams|mblm|unita|juno|snapflow|docsalot)/",
+      "destination": "/:slug-casestudy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug(jobbit|folionomics)",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug(jobbit|folionomics)/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/case-studies",
       "permanent": true
     }
   ]
