@@ -42,7 +42,13 @@ export function CalendlyBadge() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > window.innerHeight * 0.85);
+    // The contact section has its own buttons, so the badge steps aside there.
+    // Looked up each time because every page brings its own footer.
+    const update = () => {
+      const contact = document.getElementById('contact');
+      const atContact = !!contact && contact.getBoundingClientRect().top < window.innerHeight * 0.85;
+      setVisible(!atContact && window.scrollY > window.innerHeight * 0.85);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -52,10 +58,8 @@ export function CalendlyBadge() {
     };
   }, []);
 
-  // Warm up the script as soon as the button shows, so the click opens instantly
-  useEffect(() => {
-    if (visible) loadCalendly().catch(() => {});
-  }, [visible]);
+  // Warm up the script when someone reaches for the button, never in the middle of a scroll
+  const warm = () => { loadCalendly().catch(() => {}); };
 
   const open = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -77,12 +81,14 @@ export function CalendlyBadge() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={open}
+          onPointerEnter={warm}
+          onFocus={warm}
           data-cursor-label="Book a call"
-          className="group fixed right-4 bottom-4 md:right-6 md:bottom-6 z-[60] flex items-center gap-3 rounded-full bg-black text-white pl-2 pr-5 py-2 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.45)] ring-1 ring-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.6, rotate: -6 }}
-          animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.8 }}
-          transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+          className="group fixed right-4 bottom-4 md:right-6 md:bottom-6 z-[60] flex items-center rounded-full bg-black text-white p-1.5 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.45)] ring-1 ring-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
+          transition={{ type: 'spring', duration: 0.45, bounce: 0 }}
           whileHover={reduce ? undefined : { scale: 1.04 }}
           whileTap={reduce ? undefined : { scale: 0.96 }}
         >
@@ -98,14 +104,10 @@ export function CalendlyBadge() {
             )}
             <CalendarDays size={18} aria-hidden="true" className="relative" />
           </span>
-          <motion.span
-            className="text-sm font-semibold whitespace-nowrap"
-            initial={reduce ? false : { opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.15, duration: 0.3 }}
-          >
-            Schedule time with me
-          </motion.span>
+          {/* A small round button that opens into its label on hover or focus, so it never sits on the work */}
+          <span className="max-sm:sr-only grid grid-cols-[0fr] group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr] motion-safe:transition-[grid-template-columns] duration-300 ease-out">
+            <span className="overflow-hidden text-sm font-semibold whitespace-nowrap"><span className="block pl-3 pr-4">Schedule time with me</span></span>
+          </span>
           <span className="sr-only">(opens a booking window)</span>
         </motion.a>
       )}

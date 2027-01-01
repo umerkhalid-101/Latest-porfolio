@@ -161,7 +161,6 @@ function Screen({ skill }: { skill: Skill }) {
       <div className="relative px-5 md:px-7 py-5 md:py-6 text-accent min-h-[220px] md:min-h-[260px]" aria-live="polite">
         <div className="flex items-center justify-between t-label text-muted-dark mb-4">
           <span>umer@portfolio ~ skills</span>
-          <span>{skills.indexOf(skill) + 1}/{skills.length}</span>
         </div>
         <p className="sr-only">{skill.name}. {skill.lines.map(([w, t]) => `${w}: ${t}.`).join(' ')}</p>
         <div aria-hidden="true" className="t-body-s text-white">
@@ -229,7 +228,6 @@ export function Skills() {
       <div className="max-w-[1400px] w-full mx-auto">
         <SectionHeader
           dark
-          label="Skills"
           title="Press a key."
           muted="See where I used it."
           note="Orange keys are my strongest. Dark keys are the tools I build with. Arrow keys work too."

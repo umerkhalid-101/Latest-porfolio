@@ -7,3 +7,6 @@ coverage/
 .env*
 !.env.example
 .ssr/
+
+# Hidden client projects, not for the public repo
+drafts/

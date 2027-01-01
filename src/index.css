@@ -69,6 +69,27 @@
   --primary-red: var(--color-brand);
 }
 
+/* Jumping to a section, or tabbing to a control, never lands under the fixed header */
+html {
+  scroll-padding-top: 96px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* One keyboard focus ring for anything that doesn't set its own. The two tones read on light and dark. */
+:where(a, button, [role="button"], [role="tab"], [role="radio"], input, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #0B0B0B;
+}
+
+/* Case studies whose brand color is too bright for white text */
+[data-ink-on-primary] .bg-\[var\(--cs-primary\)\],
+[data-ink-on-primary] .bg-\[var\(--cs-primary\)\] [class*="text-white"]:not([class*="bg-[var(--cs-accent)]"]) {
+  color: #121115;
+}
+
 /* Never scroll sideways, and stop the macOS rubber-band from revealing the page background */
 html,
 body {
@@ -106,6 +127,16 @@ body {
   }
 }
 
+/* Loops that run on the compositor, off the main thread */
+@keyframes marquee { to { transform: translate3d(-25%, 0, 0); } }
+@keyframes drift-a { 0%, 100% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(40px, -24px, 0); } 50% { transform: translate3d(10px, 30px, 0); } 75% { transform: translate3d(-20px, 10px, 0); } }
+@keyframes drift-b { 0%, 100% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(-36px, 20px, 0); } 50% { transform: translate3d(-8px, 34px, 0); } 75% { transform: translate3d(22px, -10px, 0); } }
+
 /* Case study extras: endless page strip and motion-curve demo */
 @keyframes cs-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes cs-travel { from { left: 0; } to { left: calc(100% - 0.75rem); } }
+@keyframes cs-travel { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+/* On those pages the unselected tabs step back with a lighter ink, like the white ones do elsewhere */
+[data-ink-on-primary] .bg-\[var\(--cs-primary\)\] .t-display-m[class*="text-white/65"] {
+  color: rgb(18 17 21 / 0.72);
+}

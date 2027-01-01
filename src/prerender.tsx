@@ -8,7 +8,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Marquee } from './components/Marquee';
 import { About } from './components/About';
-import { FeaturedWork } from './components/FeaturedWork';
+import { AllCaseStudies, FeaturedWork } from './components/FeaturedWork';
 import { HowILead } from './components/HowILead';
 import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
@@ -16,13 +16,16 @@ import { KindWords } from './components/KindWords';
 import { Footer } from './components/Footer';
 import { CaseStudyTemplate } from './components/CaseStudyTemplate';
 import { salams, zewards, mblm, juno, unita, snapflow, docsalot } from './caseStudyData';
+import { AGENCY_SLUGS, agencyCaseStudies } from './agencyCaseStudies';
 import { MARQUEE_ITEMS } from './data/marquee';
 
-export type Route = 'home' | 'salams' | 'zewards' | 'unita' | 'mblm' | 'juno' | 'snapflow' | 'docsalot';
+export type Route = 'home' | 'all' | 'salams' | 'zewards' | 'unita' | 'mblm' | 'juno' | 'snapflow' | 'docsalot' | (typeof AGENCY_SLUGS)[number];
 
 const noop = () => {};
 
 function page(route: Route) {
+  const agency = agencyCaseStudies.find((c) => c.slug === route);
+  if (agency) return <CaseStudyTemplate data={agency} onClose={noop} />;
   switch (route) {
     case 'salams': return <CaseStudyTemplate data={salams} onClose={noop} />;
     case 'zewards': return <CaseStudyTemplate data={zewards} onClose={noop} />;
@@ -31,6 +34,7 @@ function page(route: Route) {
     case 'juno': return <CaseStudyTemplate data={juno} onClose={noop} />;
     case 'snapflow': return <CaseStudyTemplate data={snapflow} onClose={noop} />;
     case 'docsalot': return <CaseStudyTemplate data={docsalot} onClose={noop} />;
+    case 'all': return <><Header /><AllCaseStudies onOpenCaseStudy={noop} /><Footer /></>;
     default:
       return (
         <>

@@ -43,7 +43,7 @@ export function KindWords() {
   return (
     <section id="kind-words" className="relative bg-white text-ink px-6 md:px-14 py-16 md:py-24">
       <div ref={ref} className="max-w-[1400px] mx-auto">
-        <SectionHeader label="Kind words" title="What it's like" muted="to work with me." />
+        <SectionHeader title="What it's like" muted="to work with me." />
 
         {/* Featured quote, full width */}
         <div
@@ -89,9 +89,9 @@ export function KindWords() {
                   aria-selected={n === i}
                   aria-label={`Quote ${n + 1} of ${slides.length}`}
                   onClick={() => { setPaused(true); setI(n); }}
-                  className="relative h-2 rounded-full overflow-hidden bg-ink/10 transition-all duration-300"
-                  style={{ width: n === i ? 48 : 12 }}
+                  className="py-3 px-1"
                 >
+                  <span className="relative block h-2 rounded-full overflow-hidden bg-ink/10 transition-[width] duration-300" style={{ width: n === i ? 48 : 16 }}>
                   {n === i && (
                     <motion.span
                       key={`${i}-${playing}`}
@@ -101,6 +101,7 @@ export function KindWords() {
                       transition={{ duration: playing ? CYCLE_MS / 1000 : 0, ease: 'linear' }}
                     />
                   )}
+                  </span>
                 </button>
               ))}
             </div>
@@ -140,7 +141,7 @@ export function KindWords() {
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute z-10 top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink text-white text-[13px] font-medium px-3.5 py-1.5 shadow-lg opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 transition-all duration-200 ease-out"
+                    className="pointer-events-none absolute z-10 top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-ink text-white text-[13px] font-medium px-3.5 py-1.5 shadow-lg opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 transition-[opacity,scale] duration-200 ease-out"
                   >
                     View live website <span className="text-accent">&#8599;</span>
                   </span>

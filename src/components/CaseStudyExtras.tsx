@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ChevronsLeftRight, type LucideIcon } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CsImage } from './CaseStudyTemplate';
 
 /*
@@ -71,20 +71,32 @@ export interface PagesContent {
   pages: { name: string; line: string; image: CsImage }[];
 }
 
+export interface ScreensContent {
+  title: string;
+  text?: string;
+  /** 'side' pins the copy beside two tall screens on a dark band; 'flow' is a cover with a row of tall screens; the default stacks wide screens */
+  layout?: 'stack' | 'side' | 'flow';
+  /** The wide image a 'flow' section opens with */
+  cover?: CsImage;
+  /** Dark band for a 'flow' section */
+  dark?: boolean;
+  /** `strip` is a very wide row of screens: it scrolls sideways on a phone */
+  items: { title: string; text: string; image: CsImage; half?: boolean; strip?: boolean }[];
+  /** Short entries for work that has no screen on the page */
+  more?: { title: string; text: string }[];
+  note?: string;
+}
+
 export interface TokensContent {
   colors: { name: string; value: string }[];
-  type: { name: string; size: string; sample: string }[];
+  type?: { name: string; size: string; sample: string }[];
   font: string;
-  motion: { name: string; curve: string; use: string }[];
+  motion?: { name: string; curve: string; use: string }[];
 }
 
 export interface StatsContent {
   title: string;
   items: { value: number; unit: string; label: string }[];
-}
-
-function Label({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return <span className={`text-xs font-bold uppercase tracking-widest block ${dark ? 'text-white/60' : 'text-[var(--cs-accent)]'}`}>// {children}</span>;
 }
 
 /** Drag (or use arrow keys) between the old design and the new one. Sweeps once on first view as a hint. */
@@ -116,11 +128,10 @@ export function BeforeAfter({ data, id }: { data: BeforeAfterContent; id: string
     <section className="bg-[var(--cs-primary)] text-white py-24 md:py-32 px-6" id={id}>
       <div className="max-w-7xl mx-auto space-y-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-7 space-y-5">
-            <Label dark>Before and after</Label>
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="lg:col-span-7 space-y-5">
             <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1 }} className="lg:col-span-5 text-white/75 text-base md:text-lg leading-relaxed">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="lg:col-span-5 text-white/75 text-base md:text-lg leading-relaxed">
             {data.intro}
           </motion.div>
         </div>
@@ -143,11 +154,11 @@ export function BeforeAfter({ data, id }: { data: BeforeAfterContent; id: string
             set(((e.clientX - r.left) / r.width) * 100);
           }}
         >
-          <img src={data.after.src} alt={data.after.alt} width={data.after.width} height={data.after.height} loading="lazy" draggable={false} className="absolute inset-0 w-full h-full object-cover" />
+          <img src={data.after.src} alt={data.after.alt} width={data.after.width} height={data.after.height} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 w-full h-full object-cover" />
           <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
-            <img src={data.before.src} alt={data.before.alt} width={data.before.width} height={data.before.height} loading="lazy" draggable={false} className="absolute inset-0 w-full h-full object-cover" />
+            <img src={data.before.src} alt={data.before.alt} width={data.before.width} height={data.before.height} loading="lazy" decoding="async" draggable={false} className="absolute inset-0 w-full h-full object-cover" />
           </motion.div>
-          <span className="absolute top-4 left-4 t-label rounded-full bg-black/60 backdrop-blur px-3 py-1.5">Before</span>
+          <span className="absolute top-4 left-4 t-label rounded-full bg-black/75 px-3 py-1.5">Before</span>
           <span className="absolute top-4 right-4 t-label rounded-full bg-[var(--cs-accent)] px-3 py-1.5">After</span>
           <motion.div className="absolute inset-y-0 w-0.5 bg-white -translate-x-1/2 pointer-events-none" style={{ left }}>
             <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white text-[#121115] flex items-center justify-center shadow-xl">
@@ -169,13 +180,12 @@ export function BeforeAfter({ data, id }: { data: BeforeAfterContent; id: string
           {data.changes.map((c, i) => (
             <motion.li
               key={c.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
+              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="rounded-2xl border border-white/15 bg-white/[0.04] p-6 md:p-7 space-y-3 hover:border-[var(--cs-accent)] transition-colors"
             >
-              <span className="t-label text-[var(--cs-soft)] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="text-xl md:text-2xl font-bold tracking-tight">{c.title}</h3>
               <p className="text-white/70 leading-relaxed">{c.text}</p>
             </motion.li>
@@ -186,21 +196,20 @@ export function BeforeAfter({ data, id }: { data: BeforeAfterContent; id: string
   );
 }
 
-function Beat({ beat, index, total, onActive }: { beat: StoryBeat; index: number; total: number; onActive: (i: number) => void }) {
+function Beat({ beat, index, onActive }: { beat: StoryBeat; index: number; onActive: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: '-45% 0px -45% 0px' });
   useEffect(() => { if (inView) onActive(index); }, [inView, index, onActive]);
 
   return (
     <div ref={ref} className="lg:min-h-[70vh] flex flex-col justify-center py-10 lg:py-0">
-      <img src={beat.image.src} alt={beat.image.alt} width={beat.image.width} height={beat.image.height} loading="lazy" className="lg:hidden w-full h-auto rounded-2xl shadow-xl mb-8" />
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }} className="space-y-5">
-        <span className="t-label text-[var(--cs-accent)] tabular-nums">Beat {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+      <img src={beat.image.src} alt={beat.image.alt} width={beat.image.width} height={beat.image.height} loading="lazy" decoding="async" className="lg:hidden w-full h-auto rounded-2xl shadow-xl mb-8" />
+      <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -40px 0px' }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="space-y-5">
         <h3 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight leading-none">{beat.title}</h3>
         <p className="text-lg md:text-xl leading-relaxed text-[#121115]/85">{beat.now}</p>
         {beat.before && (
-          <p className="flex gap-3 text-sm md:text-base text-[#121115]/55 border-t border-[#121115]/10 pt-4">
-            <span className="t-label text-[#121115]/45 pt-0.5 shrink-0">Before</span>
+          <p className="flex gap-3 text-sm md:text-base text-[#121115]/65 border-t border-[#121115]/10 pt-4">
+            <span className="t-label text-[#121115]/65 pt-0.5 shrink-0">Before</span>
             <span>{beat.before}</span>
           </p>
         )}
@@ -212,13 +221,11 @@ function Beat({ beat, index, total, onActive }: { beat: StoryBeat; index: number
 /** The story in beats: the copy scrolls on the right while the screen beside it crossfades. */
 export function StoryBeats({ data, id }: { data: StoryContent; id: string }) {
   const [active, setActive] = useState(0);
-  const total = data.beats.length;
 
   return (
     <section className="bg-white py-24 md:py-32 px-6 border-t border-[#121115]/5" id={id}>
       <div className="max-w-7xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="max-w-3xl space-y-5 mb-10 lg:mb-0">
-          <Label>The story</Label>
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="max-w-3xl space-y-5 mb-10 lg:mb-0">
           <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
           {data.intro && <p className="text-base md:text-lg text-[#121115]/75 leading-relaxed">{data.intro}</p>}
         </motion.div>
@@ -235,7 +242,7 @@ export function StoryBeats({ data, id }: { data: StoryContent; id: string }) {
                     aria-hidden={i !== active}
                     width={b.image.width}
                     height={b.image.height}
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     className="absolute inset-0 w-full h-full object-cover"
                     initial={false}
                     animate={{ opacity: i === active ? 1 : 0, scale: i === active ? 1 : 1.04 }}
@@ -246,14 +253,14 @@ export function StoryBeats({ data, id }: { data: StoryContent; id: string }) {
               <div className="flex gap-2" aria-hidden="true">
                 {data.beats.map((b, i) => (
                   <span key={b.title} className="h-1 flex-1 rounded-full bg-[#121115]/10 overflow-hidden">
-                    <motion.span className="block h-full bg-[var(--cs-accent)] origin-left" initial={false} animate={{ scaleX: i <= active ? 1 : 0 }} transition={{ duration: 0.5 }} />
+                    <motion.span className="block h-full bg-[var(--cs-accent)] origin-left" initial={false} animate={{ scaleX: i <= active ? 1 : 0 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} />
                   </span>
                 ))}
               </div>
             </div>
           </div>
           <div className="lg:col-span-5">
-            {data.beats.map((b, i) => <Beat key={b.title} beat={b} index={i} total={total} onActive={setActive} />)}
+            {data.beats.map((b, i) => <Beat key={b.title} beat={b} index={i} onActive={setActive} />)}
           </div>
         </div>
 
@@ -266,15 +273,14 @@ export function StoryBeats({ data, id }: { data: StoryContent; id: string }) {
                   key={m.title}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
+                  viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+                  transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
                   className="rounded-[20px] border border-[#121115]/10 bg-[#FAF8F5] p-6 flex flex-col gap-4"
                 >
-                  <span className="t-label text-[var(--cs-accent)] tabular-nums">{String(total + i + 1).padStart(2, '0')}</span>
                   <h3 className="text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-none">{m.title}</h3>
                   <p className="leading-relaxed text-[#121115]/85">{m.now}</p>
-                  <p className="mt-auto flex gap-3 text-sm text-[#121115]/55 border-t border-[#121115]/10 pt-4">
-                    <span className="t-label text-[#121115]/45 pt-0.5 shrink-0">Before</span>
+                  <p className="mt-auto flex gap-3 text-sm text-[#121115]/65 border-t border-[#121115]/10 pt-4">
+                    <span className="t-label text-[#121115]/65 pt-0.5 shrink-0">Before</span>
                     <span>{m.before}</span>
                   </p>
                 </motion.li>
@@ -293,12 +299,11 @@ export function Contrast({ data, id }: { data: ContrastContent; id: string }) {
     <section className="bg-[var(--cs-primary)] text-white py-24 md:py-32 px-6" id={id}>
       <div className="max-w-7xl mx-auto space-y-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-7 space-y-5">
-            <Label dark>Standing out</Label>
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="lg:col-span-7 space-y-5">
             <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
           </motion.div>
           {data.intro && (
-            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1 }} className="lg:col-span-5 text-white/75 text-base md:text-lg leading-relaxed">
+            <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="lg:col-span-5 text-white/75 text-base md:text-lg leading-relaxed">
               {data.intro}
             </motion.div>
           )}
@@ -306,8 +311,8 @@ export function Contrast({ data, id }: { data: ContrastContent; id: string }) {
 
         <div role="table" aria-label={data.title} className="rounded-2xl md:rounded-[28px] border border-white/15 overflow-hidden">
           <div role="row" className="hidden md:grid grid-cols-12 border-b border-white/15 bg-white/[0.04]">
-            <span role="columnheader" className="col-span-2 px-6 py-4 t-label text-white/50">Where</span>
-            <span role="columnheader" className="col-span-5 px-6 py-4 t-label text-white/50">{data.them}</span>
+            <span role="columnheader" className="col-span-2 px-6 py-4 t-label text-white/65">Where</span>
+            <span role="columnheader" className="col-span-5 px-6 py-4 t-label text-white/65">{data.them}</span>
             <span role="columnheader" className="col-span-5 px-6 py-4 t-label text-[var(--cs-soft)]">{data.us}</span>
           </div>
           {data.rows.map((r, i) => (
@@ -316,14 +321,14 @@ export function Contrast({ data, id }: { data: ContrastContent; id: string }) {
               role="row"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
+              viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="group grid grid-cols-1 md:grid-cols-12 border-b last:border-b-0 border-white/10 hover:bg-white/[0.03] transition-colors"
             >
-              <span role="rowheader" className="md:col-span-2 px-6 pt-5 md:py-6 t-label text-white/60">{r.topic}</span>
-              <span role="cell" className="md:col-span-5 px-6 py-3 md:py-6 text-white/45 leading-relaxed flex gap-3">
+              <span role="rowheader" className="md:col-span-2 px-6 pt-5 md:py-6 t-label text-white/70">{r.topic}</span>
+              <span role="cell" className="md:col-span-5 px-6 py-3 md:py-6 text-white/65 leading-relaxed flex gap-3">
                 <span aria-hidden="true" className="shrink-0">✕</span>
-                <span><span className="md:hidden t-label text-white/40 block mb-1">{data.them}</span>{r.them}</span>
+                <span><span className="md:hidden t-label text-white/65 block mb-1">{data.them}</span>{r.them}</span>
               </span>
               <span role="cell" className="relative md:col-span-5 px-6 pb-6 pt-1 md:py-6 font-medium leading-relaxed flex gap-3">
                 <motion.span
@@ -332,7 +337,7 @@ export function Contrast({ data, id }: { data: ContrastContent; id: string }) {
                   initial={{ scaleY: 0 }}
                   whileInView={{ scaleY: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
+                  transition={{ duration: 0.5, delay: 0.3 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 />
                 <span aria-hidden="true" className="shrink-0 text-[var(--cs-soft)]">✓</span>
                 <span><span className="md:hidden t-label text-[var(--cs-soft)] block mb-1">{data.us}</span>{r.us}</span>
@@ -354,8 +359,7 @@ export function Flow({ data, id }: { data: FlowContent; id: string }) {
   return (
     <section className="bg-white py-24 md:py-32 px-6 border-t border-[#121115]/5" id={id}>
       <div className="max-w-7xl mx-auto space-y-16">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="max-w-3xl space-y-5">
-          <Label>How it works</Label>
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="max-w-3xl space-y-5">
           <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
           {data.intro && <div className="text-base md:text-lg text-[#121115]/75 leading-relaxed">{data.intro}</div>}
         </motion.div>
@@ -376,17 +380,16 @@ export function Flow({ data, id }: { data: FlowContent; id: string }) {
                 className="relative z-10 w-14 h-14 shrink-0 rounded-full flex items-center justify-center border-2"
                 initial={{ scale: 0.6, backgroundColor: '#FFFFFF', borderColor: 'rgba(18,17,21,0.15)', color: 'rgba(18,17,21,0.4)' }}
                 animate={inView ? { scale: 1, backgroundColor: 'var(--cs-accent)', borderColor: 'var(--cs-accent)', color: '#FFFFFF' } : {}}
-                transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.2 + i * step }}
+                transition={{ type: 'spring', stiffness: 300, damping: 35, delay: 0.2 + i * step }}
               >
                 <s.icon size={24} aria-hidden="true" />
               </motion.span>
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 + i * step }}
+                transition={{ duration: 0.5, delay: 0.3 + i * step, ease: [0.16, 1, 0.3, 1] }}
                 className="space-y-2"
               >
-                <span className="t-label text-[var(--cs-accent)] tabular-nums">Step {i + 1}</span>
                 <h3 className="text-xl font-bold tracking-tight">{s.title}</h3>
                 <p className="text-[#121115]/70 leading-relaxed">{s.text}</p>
               </motion.div>
@@ -397,7 +400,7 @@ export function Flow({ data, id }: { data: FlowContent; id: string }) {
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
-          transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 0.4 + data.steps.length * step }}
+          transition={{ type: 'spring', stiffness: 200, damping: 28, delay: 0.4 + data.steps.length * step }}
           className="mx-auto max-w-xl flex items-center gap-4 rounded-2xl bg-[var(--cs-primary)] text-white p-5 md:p-6 shadow-2xl"
         >
           <span className="t-label rounded-full bg-[var(--cs-soft)] text-[var(--cs-primary)] px-3 py-1.5 shrink-0">✓ {data.result.label}</span>
@@ -432,8 +435,7 @@ export function HorizontalStory({ data, id }: { data: StoryContent; id: string }
   const card = (b: StoryBeat, i: number) => (
     <article key={b.title} className="w-[82vw] md:w-[58vw] lg:w-[46vw] shrink-0 snap-start space-y-5">
       <div className="relative rounded-[20px] overflow-hidden shadow-2xl border border-[#121115]/10 bg-white">
-        <img src={b.image.src} alt={b.image.alt} width={b.image.width} height={b.image.height} loading="lazy" className="w-full h-auto" />
-        <span className="absolute top-4 left-4 font-display text-5xl md:text-6xl leading-none text-[var(--cs-primary)] bg-white/90 backdrop-blur rounded-xl px-3 pt-2 pb-1 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+        <img src={b.image.src} alt={b.image.alt} width={b.image.width} height={b.image.height} loading="lazy" decoding="async" className="w-full h-auto" />
       </div>
       <div className="space-y-2 pr-6">
         <h3 className="text-2xl md:text-3xl font-extrabold uppercase tracking-tight">{b.title}</h3>
@@ -445,12 +447,11 @@ export function HorizontalStory({ data, id }: { data: StoryContent; id: string }
   const header = (
     <div className="max-w-7xl mx-auto w-full px-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
       <div className="space-y-5 max-w-2xl">
-        <Label>The story</Label>
         <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
         {data.intro && <p className="text-base md:text-lg text-[#121115]/75 leading-relaxed">{data.intro}</p>}
       </div>
       {!reduce && (
-        <div className="hidden lg:flex items-center gap-3 t-label text-[#121115]/50" aria-hidden="true">
+        <div className="hidden lg:flex items-center gap-3 t-label text-[#121115]/65" aria-hidden="true">
           Scroll
           <span className="w-24 h-1 rounded-full bg-[#121115]/10 overflow-hidden">
             <motion.span className="block h-full bg-[var(--cs-accent)] origin-left" style={{ scaleX: scrollYProgress }} />
@@ -496,7 +497,6 @@ export function Explorer({ data, id }: { data: ExplorerContent; id: string }) {
     <section ref={ref} className="bg-[#FAF8F5] py-24 md:py-32 px-6 border-t border-[#121115]/5" id={id}>
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="max-w-3xl space-y-5">
-          <Label>Explore the platform</Label>
           <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
           {data.intro && <p className="text-base md:text-lg text-[#121115]/75 leading-relaxed">{data.intro}</p>}
         </div>
@@ -515,7 +515,6 @@ export function Explorer({ data, id }: { data: ExplorerContent; id: string }) {
                   onClick={() => pick(i)}
                   className={`relative shrink-0 text-left rounded-2xl px-5 py-4 overflow-hidden transition-colors ${on ? 'bg-[var(--cs-primary)] text-white' : 'bg-white hover:bg-white/60 border border-[#121115]/10'}`}
                 >
-                  <span className={`t-label block ${on ? 'text-[var(--cs-soft)]' : 'text-[var(--cs-accent)]'}`}>{t.tag}</span>
                   <span className="block text-lg font-bold tracking-tight mt-1 whitespace-nowrap lg:whitespace-normal">{t.title}</span>
                   {on && playing && (
                     <motion.span
@@ -539,7 +538,7 @@ export function Explorer({ data, id }: { data: ExplorerContent; id: string }) {
                 <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
                 <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
                 <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                <span className="ml-3 flex-1 max-w-sm rounded-md bg-white/10 px-3 py-1 text-[11px] text-white/60 truncate">{data.url}/{tab.tag.toLowerCase()}</span>
+                <span className="ml-3 flex-1 max-w-sm rounded-md bg-white/10 px-3 py-1 text-[11px] text-white/70 truncate">{data.url}/{tab.tag.toLowerCase()}</span>
               </div>
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-white">
                 <AnimatePresence initial={false} mode="popLayout">
@@ -550,7 +549,7 @@ export function Explorer({ data, id }: { data: ExplorerContent; id: string }) {
                     width={tab.image.width}
                     height={tab.image.height}
                     className="absolute inset-0 w-full h-full object-cover object-top"
-                    initial={{ opacity: 0, y: 24 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -24 }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -591,7 +590,6 @@ export function FullPage({ data, id }: { data: FullPageContent; id: string }) {
     <section ref={ref} className={`relative bg-[var(--cs-primary)] text-white px-6 ${reduce ? 'py-24' : 'h-[300vh]'}`} id={id}>
       <div className={`${reduce ? '' : 'sticky top-0 h-svh'} max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center content-center py-20`}>
         <div className="lg:col-span-4 space-y-5">
-          <Label dark>The whole page</Label>
           <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
           {data.intro && <div className="text-white/75 text-base md:text-lg leading-relaxed">{data.intro}</div>}
           {!reduce && (
@@ -605,7 +603,7 @@ export function FullPage({ data, id }: { data: FullPageContent; id: string }) {
             <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-            <span className="ml-3 flex-1 max-w-sm rounded-md bg-white/10 px-3 py-1 text-[11px] text-white/60 truncate">{data.url}</span>
+            <span className="ml-3 flex-1 max-w-sm rounded-md bg-white/10 px-3 py-1 text-[11px] text-white/70 truncate">{data.url}</span>
           </div>
           <div className={`relative aspect-[16/10] rounded-xl bg-white ${reduce ? 'overflow-y-auto' : 'overflow-hidden'}`}>
             <motion.img
@@ -613,7 +611,7 @@ export function FullPage({ data, id }: { data: FullPageContent; id: string }) {
               alt={data.image.alt}
               width={data.image.width}
               height={data.image.height}
-              loading="lazy"
+              loading="lazy" decoding="async"
               className="w-full h-auto block"
               style={reduce ? undefined : { y }}
             />
@@ -631,7 +629,6 @@ export function PagesStrip({ data, id }: { data: PagesContent; id: string }) {
     <section className="bg-[var(--cs-primary)] text-white py-24 md:py-32 overflow-hidden" id={id}>
       <div className="max-w-7xl mx-auto px-6 mb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         <div className="lg:col-span-7 space-y-5">
-          <Label dark>Every page</Label>
           <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
         </div>
         {data.intro && <p className="lg:col-span-5 text-white/75 text-base md:text-lg leading-relaxed">{data.intro}</p>}
@@ -643,7 +640,7 @@ export function PagesStrip({ data, id }: { data: PagesContent; id: string }) {
         <div className="flex gap-5 pr-5 shrink-0 motion-safe:animate-[cs-scroll_60s_linear_infinite] group-hover:[animation-play-state:paused]">
           {row.map((p, i) => (
             <figure key={`${p.name}-${i}`} className="w-[78vw] sm:w-[420px] md:w-[520px] shrink-0 space-y-4">
-              <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading="lazy" className="w-full h-auto rounded-2xl border border-white/15 shadow-2xl" />
+              <img src={p.image.src} alt="" width={p.image.width} height={p.image.height} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl border border-white/15 shadow-2xl" />
               <figcaption className="flex items-baseline gap-3">
                 <span className="t-label text-[var(--cs-soft)] shrink-0">{p.name}</span>
                 <span className="text-sm text-white/65">{p.line}</span>
@@ -656,50 +653,163 @@ export function PagesStrip({ data, id }: { data: PagesContent; id: string }) {
   );
 }
 
+/** One touchscreen flow: its wide cover with the copy, then the screens in order. On a phone the screens scroll sideways. */
+function ScreenFlow({ data, id }: { data: ScreensContent; id: string }) {
+  const soft = data.dark ? 'text-white/75' : 'text-[#121115]/75';
+  const cover = data.cover;
+  const strip = !!cover && cover.width / cover.height > 3;
+  const cols = data.items.length === 2 ? 'md:grid-cols-2' : data.items.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-4';
+  return (
+    <section className={`py-20 md:py-28 px-6 ${data.dark ? 'bg-[var(--cs-primary)] text-white' : 'bg-white'}`} id={id}>
+      <div className="max-w-7xl mx-auto space-y-10 md:space-y-14">
+        <div className={cover && !strip ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center' : 'space-y-8 md:space-y-10'}>
+          <div className={`space-y-5 max-w-3xl ${cover && !strip ? 'lg:col-span-4' : ''}`}>
+            <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none text-balance">{data.title}</h2>
+            {data.text && <p className={`text-base md:text-lg leading-relaxed text-pretty ${soft}`}>{data.text}</p>}
+          </div>
+          {cover && (
+            <motion.img
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              src={cover.src}
+              alt={cover.alt}
+              width={cover.width}
+              height={cover.height}
+              loading="lazy" decoding="async"
+              className={`w-full h-auto rounded-[20px] md:rounded-[24px] ${data.dark ? 'border border-white/15' : ''} ${strip ? '' : 'lg:col-span-8'}`}
+            />
+          )}
+        </div>
+        {data.items.length > 0 && (
+          <ul tabIndex={0} aria-label={`${data.title} Screens`} className={`-mx-6 px-6 scroll-px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:gap-x-6 md:gap-y-12 md:overflow-visible ${cols}`}>
+            {data.items.map((s, i) => (
+              <motion.li
+                key={s.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+                transition={{ duration: 0.5, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="w-[68vw] max-w-[300px] shrink-0 snap-start space-y-4 md:w-auto md:max-w-none"
+              >
+                <img src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy" decoding="async" className={`w-full h-auto rounded-[16px] md:rounded-[20px] ${data.dark ? 'border border-white/15' : 'border border-[#121115]/10'}`} />
+                <div className="space-y-1.5">
+                  <h3 className="text-lg font-bold tracking-tight leading-tight">{s.title}</h3>
+                  <p className={`leading-relaxed text-pretty ${soft}`}>{s.text}</p>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+        )}
+        {data.note && <p className={`t-body-s ${soft}`}>{data.note}</p>}
+      </div>
+    </section>
+  );
+}
+
+/** Large screens first, with a title and one or two lines under each */
+export function Screens({ data, id }: { data: ScreensContent; id: string }) {
+  if (data.layout === 'flow') return <ScreenFlow data={data} id={id} />;
+  const side = data.layout === 'side';
+  const soft = side ? 'text-white/75' : 'text-[#121115]/75';
+  // A wide screen beside a tall one: stack on a phone, equal heights from md up
+  const mixed = side && data.items.some((s) => s.image.width > s.image.height);
+  const pair = data.items.length === 2 ? data.items.map((s) => `${(s.image.width / s.image.height).toFixed(3)}fr`).join(' ') : data.items.length === 1 ? 'minmax(0,420px)' : '1fr 1fr';
+  return (
+    <section className={`py-24 md:py-32 px-6 ${side ? 'bg-[var(--cs-primary)] text-white' : 'bg-white'}`} id={id}>
+      <div className={`max-w-7xl mx-auto ${side ? 'grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16' : 'space-y-12 md:space-y-16'}`}>
+        <div className={side ? 'lg:col-span-4' : 'max-w-3xl'}>
+          <div className={`space-y-5 ${side ? 'lg:sticky lg:top-32' : ''}`}>
+            <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
+            {data.text && <p className={`text-base md:text-lg leading-relaxed ${soft}`}>{data.text}</p>}
+          </div>
+        </div>
+
+        {/* Column widths follow each screen's shape, so two side by side share one height */}
+        {data.items.length > 0 && <ul style={side ? { '--pair': pair } as CSSProperties : undefined} className={`grid gap-x-5 gap-y-12 md:gap-y-16 ${side ? `lg:col-span-8 md:gap-x-8 ${mixed ? 'grid-cols-1 md:grid-cols-[var(--pair)]' : 'grid-cols-[var(--pair)]'}` : 'grid-cols-1 md:grid-cols-2 md:gap-x-8'}`}>
+          {data.items.map((s) => (
+            <motion.li
+              key={s.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className={`space-y-5 ${side || s.half ? '' : 'md:col-span-2'}`}
+            >
+              {s.strip ? (
+                <div tabIndex={0} role="group" aria-label={s.title} className="overflow-x-auto rounded-[20px] md:rounded-[24px]">
+                  <img src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy" decoding="async" className={`${s.image.width / s.image.height > 4.5 ? 'h-[200px]' : 'h-[420px]'} md:h-auto w-auto md:w-full max-w-none md:max-w-full`} />
+                </div>
+              ) : <img src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy" decoding="async" className={`w-full h-auto rounded-[20px] md:rounded-[24px] ${side ? 'border border-white/15' : 'border border-[#121115]/10'} ${mixed && s.image.height > s.image.width ? 'max-w-[260px]' : ''}`} />}
+              <div className="space-y-2 max-w-2xl">
+                <h3 className="text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-none">{s.title}</h3>
+                <p className={`leading-relaxed ${soft}`}>{s.text}</p>
+              </div>
+            </motion.li>
+          ))}
+        </ul>}
+
+        {data.more && (
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {data.more.map((m) => (
+              <li key={m.title} className="space-y-2">
+                <h3 className="text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-none">{m.title}</h3>
+                <p className={`leading-relaxed ${soft}`}>{m.text}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {data.note && <p className={`t-body-s ${soft}`}>{data.note}</p>}
+      </div>
+    </section>
+  );
+}
+
 /** Colors, type and motion pulled from the product's own tokens */
 export function Tokens({ data }: { data: TokensContent }) {
   return (
     <div className="space-y-14">
       <div className="space-y-5">
-        <h3 className="t-label">Color</h3>
-        <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+        <h3 className={data.type || data.motion ? 't-label' : 'sr-only'}>Color</h3>
+        <ul className={`grid grid-cols-3 gap-3 ${data.colors.length > 3 ? 'sm:grid-cols-4 lg:grid-cols-6' : ''}`}>
           {data.colors.map((c, i) => (
             <motion.li
               key={c.name}
               initial={{ opacity: 0, y: 16, scale: 0.94 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.04 }}
+              transition={{ duration: 0.5, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
               className="rounded-2xl bg-white border border-[#121115]/10 p-2 hover:-translate-y-1 transition-transform"
             >
               <span className="block aspect-[4/3] rounded-xl border border-[#121115]/10" style={{ backgroundColor: c.value }} />
               <span className="block text-sm font-semibold mt-2 px-1">{c.name}</span>
-              <span className="block text-xs font-mono text-[#121115]/55 px-1 pb-1 uppercase">{c.value}</span>
+              <span className="block text-xs font-mono text-[#121115]/65 px-1 pb-1 uppercase">{c.value}</span>
             </motion.li>
           ))}
         </ul>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        <div className="space-y-5">
+      {(data.type || data.motion) && <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        {data.type && <div className="space-y-5">
           <h3 className="t-label">Type · {data.font}</h3>
           <ul className="rounded-2xl bg-white border border-[#121115]/10 divide-y divide-[#121115]/10">
             {data.type.map((t, i) => (
               <li key={t.name} className="flex items-baseline justify-between gap-4 px-5 py-4">
                 <span className="tracking-tight font-semibold truncate" style={{ fontSize: `${Math.max(14, 30 - i * 3)}px` }}>{t.sample}</span>
-                <span className="text-xs font-mono text-[#121115]/55 shrink-0 text-right">{t.name}<br />{t.size}</span>
+                <span className="text-xs font-mono text-[#121115]/65 shrink-0 text-right">{t.name}<br />{t.size}</span>
               </li>
             ))}
           </ul>
-        </div>
-        <div className="space-y-5">
+        </div>}
+        {data.motion && <div className="space-y-5">
           <h3 className="t-label">Motion</h3>
           <ul className="rounded-2xl bg-white border border-[#121115]/10 divide-y divide-[#121115]/10">
             {data.motion.map((m, i) => (
               <li key={m.name} className="px-5 py-5 space-y-3">
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-semibold">{m.name} <span className="font-normal text-[#121115]/60">· {m.use}</span></span>
-                  <span className="text-xs font-mono text-[#121115]/55 hidden sm:block">{m.curve}</span>
+                  <span className="font-semibold">{m.name} <span className="font-normal text-[#121115]/65">· {m.use}</span></span>
+                  <span className="text-xs font-mono text-[#121115]/65 hidden sm:block">{m.curve}</span>
                 </div>
                 <div className="relative h-3 rounded-full bg-[#121115]/[0.06]">
                   <span
@@ -710,45 +820,31 @@ export function Tokens({ data }: { data: TokensContent }) {
               </li>
             ))}
           </ul>
-        </div>
-      </div>
+        </div>}
+      </div>}
     </div>
   );
 }
 
-function Count({ to }: { to: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const reduce = useReducedMotion();
-  const [n, setN] = useState(to);
-  useEffect(() => {
-    if (!inView || reduce) return;
-    const c = animate(0, to, { duration: 1.2, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setN(Math.round(v)) });
-    return () => c.stop();
-  }, [inView, reduce, to]);
-  return <span ref={ref} className="tabular-nums">{n}</span>;
-}
-
-export function Stats({ data, id }: { data: StatsContent; id: string }) {
+export function Stats({ data, id, plain = false }: { data: StatsContent; id: string; plain?: boolean }) {
   return (
     <section className="py-24 px-6 bg-[#FAF8F5] border-t border-[#121115]/5" id={id}>
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="space-y-5">
-          <Label>Delivery</Label>
           <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
         </div>
-        <dl className="grid grid-cols-2 lg:grid-cols-4 border-t border-[#121115]/15">
+        <dl className={`grid grid-cols-2 lg:grid-cols-4 ${plain ? '' : 'border-t border-[#121115]/15'}`}>
           {data.items.map((s, i) => (
             <motion.div
               key={s.label}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
+              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="pt-8 pb-4 pr-6 border-b lg:border-b-0 border-[#121115]/10"
             >
               <dd className="font-display uppercase leading-none text-[var(--cs-accent)] text-7xl md:text-8xl">
-                <Count to={s.value} /> <span className="text-3xl md:text-4xl text-[#121115]">{s.unit}</span>
+                {s.value} <span className={`text-3xl md:text-4xl text-[#121115] ${plain ? 'block md:inline' : ''}`}>{s.unit}</span>
               </dd>
               <dt className="mt-4 text-[#121115]/70 leading-relaxed">{s.label}</dt>
             </motion.div>
@@ -767,12 +863,10 @@ export interface ProjectsContent {
 
 /** One card per project; each sticks and the next slides over it */
 export function Projects({ data, id }: { data: ProjectsContent; id: string }) {
-  const total = data.items.length;
   return (
     <section className="bg-[#FAF8F5] py-24 md:py-32 px-6 border-t border-[#121115]/5" id={id}>
       <div className="max-w-7xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="max-w-3xl space-y-5 mb-14">
-          <Label>The work</Label>
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="max-w-3xl space-y-5 mb-14">
           <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
           {data.intro && <p className="text-base md:text-lg text-[#121115]/75 leading-relaxed">{data.intro}</p>}
         </motion.div>
@@ -780,49 +874,33 @@ export function Projects({ data, id }: { data: ProjectsContent; id: string }) {
           {data.items.map((p, i) => (
             <div key={p.name} className="lg:sticky" style={{ top: `calc(10vh + ${i * 32}px)` }}>
               <motion.article
-                initial={{ opacity: 0, y: 60 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                // Cards stack, so they slide in solid: a fade would show the card underneath
+                initial={{ y: 40 }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-[24px] md:rounded-[32px] bg-white border border-[#121115]/10 shadow-[0_-12px_40px_-20px_rgba(18,17,21,0.25)] overflow-hidden grid grid-cols-1 lg:grid-cols-12"
               >
-                <div className="lg:col-span-6 bg-[var(--cs-primary)] text-white p-6 md:p-8 flex flex-col gap-8 justify-between">
-                  <div className="flex items-center justify-between t-label text-white/60">
-                    <span className="tabular-nums">{String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
-                    <span>{p.sector}</span>
+                <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" className="lg:col-span-6 w-full h-full max-lg:aspect-video lg:min-h-[520px] object-cover" />
+                <div className="lg:col-span-6 p-6 md:p-10 lg:p-12 space-y-6 self-center">
+                  <div>
+                    <h3 className="font-display uppercase text-5xl md:text-6xl leading-none">{p.name}</h3>
+                    <p className="mt-2 text-[#121115]/70">{p.full}</p>
                   </div>
-                  <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" className="w-full h-auto rounded-xl" />
-                  <div className="flex items-end justify-between gap-4">
-                    <div>
-                      <h3 className="font-display uppercase text-5xl md:text-6xl leading-none">{p.name}</h3>
-                      <p className="mt-2 text-white/70">{p.full}</p>
-                    </div>
-                    {p.href && (
-                      <a href={p.href} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2.5 t-label hover:bg-white hover:text-[#121115] transition-colors">
-                        Visit site <span aria-hidden="true">↗</span><span className="sr-only">(opens in a new tab)</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <div className="lg:col-span-6 p-6 md:p-10 space-y-8 self-center">
-                  <div className="space-y-3">
-                    <span className="t-label text-[var(--cs-accent)]">The challenge</span>
-                    <p className="text-lg md:text-xl leading-relaxed font-medium">{p.challenge}</p>
-                  </div>
-                  <div className="space-y-3">
-                    <span className="t-label text-[var(--cs-accent)]">My approach</span>
-                    <ul className="space-y-3">
-                      {p.moves.map((m) => (
-                        <li key={m} className="flex gap-3 text-[#121115]/80 leading-relaxed">
-                          <span aria-hidden="true" className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[var(--cs-accent)] shrink-0" />
-                          <span>{m}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <ul className="flex flex-wrap gap-2 pt-2">
-                    {p.tags.map((t) => <li key={t} className="t-label rounded-full border border-[#121115]/15 px-3 py-1.5 text-[#121115]/70">{t}</li>)}
+                  <p className="text-lg md:text-xl leading-relaxed font-medium">{p.challenge}</p>
+                  <ul className="space-y-3">
+                    {p.moves.map((m) => (
+                      <li key={m} className="flex gap-3 text-[#121115]/80 leading-relaxed">
+                        <span aria-hidden="true" className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[var(--cs-accent)] shrink-0" />
+                        <span>{m}</span>
+                      </li>
+                    ))}
                   </ul>
+                  {p.href && (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-[#121115]/25 px-4 py-2.5 t-label hover:bg-[#121115] hover:text-white transition-colors">
+                      Visit site <span aria-hidden="true">↗</span><span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  )}
                 </div>
               </motion.article>
             </div>
@@ -848,28 +926,19 @@ function MirrorDemo() {
   const [rtl, setRtl] = useState(false);
   useEffect(() => {
     if (reduce || !inView) return;
-    const t = setInterval(() => setRtl((r) => !r), 2400);
+    const t = setInterval(() => setRtl((r) => !r), 3200);
     return () => clearInterval(t);
   }, [reduce, inView]);
-  const spring = { type: 'spring' as const, stiffness: 240, damping: 28 };
   return (
     <div ref={ref} className="w-full space-y-3">
-      <div dir={rtl ? 'rtl' : 'ltr'} className="w-full rounded-xl bg-white p-3 space-y-3 shadow-sm">
-        <motion.div layout transition={spring} className="flex items-center gap-2">
-          <motion.span layout transition={spring} className="w-5 h-5 rounded-md bg-[var(--cs-accent)]" />
-          <motion.span layout transition={spring} className="h-1.5 w-8 rounded-full bg-[#121115]/20" />
-          <motion.span layout transition={spring} className="h-1.5 w-6 rounded-full bg-[#121115]/20" />
-          <motion.span layout transition={spring} className="ms-auto h-4 w-8 rounded-full border border-[#121115]/20" />
-        </motion.div>
-        <motion.span layout transition={spring} className="block h-2.5 w-2/3 rounded-full bg-[#121115]/70" />
-        <motion.span layout transition={spring} className="block h-1.5 w-full rounded-full bg-[#121115]/15" />
-        <motion.span layout transition={spring} className="block h-1.5 w-4/5 rounded-full bg-[#121115]/15" />
-        <motion.div layout transition={spring} className="flex items-center gap-1.5">
-          {[0, 1, 2].map((i) => <motion.span key={i} layout transition={spring} className={`h-1.5 flex-1 rounded-full ${i === 0 ? 'bg-[var(--cs-accent)]' : 'bg-[#121115]/10'}`} />)}
-          <motion.span layout transition={spring} className="ms-2 w-6 h-6 rounded-full bg-[#121115] text-white text-[11px] flex items-center justify-center">{rtl ? '←' : '→'}</motion.span>
+      <div dir={rtl ? 'rtl' : 'ltr'} lang={rtl ? 'ar' : 'en'} className="w-full rounded-xl bg-white p-4 shadow-sm">
+        <motion.div key={rtl ? 'ar' : 'en'} initial={reduce ? false : { opacity: 0, x: rtl ? 12 : -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} className="space-y-3">
+          <p className="flex items-center gap-4 text-[13px] text-[#121115]/70"><span className="font-semibold text-[#121115]">{rtl ? 'الخدمات' : 'Services'}</span><span>{rtl ? 'الإرشادات' : 'Guidance'}</span></p>
+          <p className={`text-xl font-semibold ${rtl ? 'leading-normal' : 'leading-tight'}`}>{rtl ? 'ابدأ طلبك' : 'Start your application'}</p>
+          <p className="flex items-center justify-between gap-3 text-[13px] text-[#121115]/70"><span>{rtl ? 'الخطوة 2 من 5' : 'Step 2 of 5'}</span><span className="rounded-full bg-[var(--cs-accent)] text-white font-semibold px-3.5 py-2">{rtl ? 'متابعة ←' : 'Continue →'}</span></p>
         </motion.div>
       </div>
-      <p className="text-center text-xs font-mono text-[#121115]/60">{rtl ? 'العربية · RTL' : 'English · LTR'}</p>
+      <p className="text-center text-xs font-mono text-[#121115]/65">{rtl ? 'العربية · RTL' : 'English · LTR'}</p>
     </div>
   );
 }
@@ -888,7 +957,7 @@ function LengthDemo() {
             className="absolute -inset-1.5 rounded-xl border-2 border-dashed border-[var(--cs-accent)]/60"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={inView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.3 + i * 0.25 }}
+            transition={{ duration: 0.5, delay: 0.3 + i * 0.25, ease: [0.16, 1, 0.3, 1] }}
           />
           <span className="rounded-lg bg-white px-3 py-2 text-sm font-semibold shadow-sm">{en}</span>
           <span dir="rtl" lang="ar" className="rounded-lg bg-white px-3 py-2 text-sm font-semibold shadow-sm">{ar}</span>
@@ -909,7 +978,7 @@ function TypeDemo() {
       style={{ top }}
       initial={{ scaleX: 0 }}
       animate={inView ? { scaleX: 1 } : {}}
-      transition={{ duration: 0.6, delay: d }}
+      transition={{ duration: 0.5, delay: d, ease: [0.16, 1, 0.3, 1] }}
     />
   );
   return (
@@ -917,12 +986,12 @@ function TypeDemo() {
       <div className="relative rounded-xl bg-white h-28 flex items-center justify-center shadow-sm overflow-hidden">
         {guide('30%', 0.2)}{guide('70%', 0.3)}
         <span className="text-5xl font-semibold leading-none">Aa</span>
-        <span className="absolute bottom-1.5 text-[10px] font-mono text-[#121115]/50">Latin</span>
+        <span className="absolute bottom-1.5 text-[10px] font-mono text-[#121115]/65">Latin</span>
       </div>
       <div className="relative rounded-xl bg-white h-28 flex items-center justify-center shadow-sm overflow-hidden">
         {guide('18%', 0.4)}{guide('82%', 0.5)}
         <span lang="ar" className="text-5xl font-semibold leading-none">أبج</span>
-        <span className="absolute bottom-1.5 text-[10px] font-mono text-[#121115]/50">Arabic</span>
+        <span className="absolute bottom-1.5 text-[10px] font-mono text-[#121115]/65">Arabic</span>
       </div>
     </div>
   );
@@ -935,11 +1004,10 @@ export function Bilingual({ data, id }: { data: BilingualContent; id: string }) 
     <section className="bg-[var(--cs-primary)] text-white py-24 md:py-32 px-6" id={id}>
       <div className="max-w-7xl mx-auto space-y-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-6 space-y-5">
-            <Label dark>Arabic and English</Label>
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="lg:col-span-6 space-y-5">
             <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1 }} className="lg:col-span-6 text-white/75 text-base md:text-lg leading-relaxed">
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="lg:col-span-6 text-white/75 text-base md:text-lg leading-relaxed">
             {data.intro}
           </motion.div>
         </div>
@@ -947,15 +1015,14 @@ export function Bilingual({ data, id }: { data: BilingualContent; id: string }) 
           {data.rules.map((r, i) => (
             <motion.li
               key={r.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
+              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4 md:p-5 flex flex-col gap-6"
             >
               <div aria-hidden="true" className="rounded-2xl bg-[#F4F2EE] text-[#121115] p-5 min-h-[200px] flex items-center">{demos[r.demo]}</div>
               <div className="space-y-2 px-1 pb-1">
-                <span className="t-label text-[var(--cs-soft)] tabular-nums">Rule {String(i + 1).padStart(2, '0')}</span>
                 <h3 className="text-xl md:text-2xl font-bold tracking-tight">{r.title}</h3>
                 <p className="text-white/70 leading-relaxed">{r.text}</p>
               </div>
@@ -978,7 +1045,7 @@ export interface ShowcaseContent {
   color: string;
   link?: { href: string; label: string };
   /** Each chapter: the problem, what I designed, and either one screen or a short sequence of screens */
-  chapters: { tag?: string; problem: string; title: string; text: string; image?: CsImage; sequence?: { image: CsImage; caption: string }[] }[];
+  chapters: { problem: string; title: string; text: string; image?: CsImage; sequence?: { image: CsImage; caption: string }[] }[];
 }
 
 /** Another product, told as a few clear chapters in its own colors */
@@ -986,16 +1053,15 @@ export function Showcase({ data, id }: { data: ShowcaseContent; id: string }) {
   return (
     <section className="bg-black text-white py-24 md:py-32 px-6" id={id} style={{ '--sc': data.color } as React.CSSProperties}>
       <div className="max-w-7xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="max-w-3xl space-y-5">
-          <span className="text-xs font-bold uppercase tracking-widest block text-[var(--sc)]">// {data.label}</span>
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="max-w-3xl space-y-5">
           <h2 className="font-display uppercase text-6xl md:text-8xl leading-none">{data.title}</h2>
           <p className="text-xl md:text-2xl text-white/85 leading-snug">{data.summary}</p>
         </motion.div>
 
-        <motion.dl initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }} className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 border-y border-white/15 py-6">
+        <motion.dl initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 border-y border-white/15 py-6">
           {data.facts.map((f) => (
             <div key={f.label}>
-              <dt className="t-label text-white/50">{f.label}</dt>
+              <dt className="t-label text-white/65">{f.label}</dt>
               <dd className="t-heading mt-1.5">{f.value}</dd>
             </div>
           ))}
@@ -1013,13 +1079,8 @@ export function Showcase({ data, id }: { data: ShowcaseContent; id: string }) {
           {data.chapters.map((c, i) => {
             const copy = (
               <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <span className="font-display text-5xl text-[var(--sc)] tabular-nums leading-none">{String(i + 1).padStart(2, '0')}</span>
-                  {c.tag && <span className="t-label rounded-full border border-white/20 px-3 py-1.5 text-white/70">{c.tag}</span>}
-                </div>
-                <p className="t-label text-white/50">{c.problem}</p>
                 <h3 className="text-2xl md:text-3xl font-bold tracking-tight leading-tight">{c.title}</h3>
-                <p className="text-white/70 leading-relaxed">{c.text}</p>
+                <p className="text-white/70 leading-relaxed"><strong className="font-semibold text-white">{c.problem}.</strong> {c.text}</p>
               </div>
             );
             return (
@@ -1027,25 +1088,24 @@ export function Showcase({ data, id }: { data: ShowcaseContent; id: string }) {
                 key={c.title}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
+                viewport={{ once: true, margin: '0px 0px -40px 0px' }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               >
                 {c.sequence ? (
                   <div className="space-y-10">
                     <div className="max-w-2xl">{copy}</div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+                    <div role="region" aria-label={`${c.title}, screens`} tabIndex={0} className="flex overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 md:mx-0 md:px-0 md:overflow-visible md:grid md:grid-cols-3 gap-4 md:gap-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                       {c.sequence.map((sq, n) => (
                         <motion.figure
                           key={sq.image.src}
-                          initial={{ opacity: 0, y: 24 }}
+                          initial={{ opacity: 0, y: 16 }}
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
-                          transition={{ duration: 0.6, delay: n * 0.15 }}
-                          className="space-y-3"
+                          transition={{ duration: 0.5, delay: n * 0.15, ease: [0.16, 1, 0.3, 1] }}
+                          className="space-y-3 shrink-0 w-[74%] snap-start md:w-auto"
                         >
-                          <img src={sq.image.src} alt={sq.image.alt} width={sq.image.width} height={sq.image.height} loading="lazy" className="w-full h-auto rounded-2xl border border-white/10 bg-white" />
+                          <img src={sq.image.src} alt={sq.image.alt} width={sq.image.width} height={sq.image.height} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl border border-white/10 bg-white" />
                           <figcaption className="flex gap-3 items-baseline">
-                            <span className="t-label text-[var(--sc)] tabular-nums">Step {n + 1}</span>
                             <span className="text-sm text-white/75">{sq.caption}</span>
                           </figcaption>
                         </motion.figure>
@@ -1057,7 +1117,7 @@ export function Showcase({ data, id }: { data: ShowcaseContent; id: string }) {
                     <div className={`lg:col-span-4 ${i % 2 ? 'lg:order-2' : ''}`}>{copy}</div>
                     {c.image && (
                       <div className={`lg:col-span-8 ${i % 2 ? 'lg:order-1' : ''}`}>
-                        <img src={c.image.src} alt={c.image.alt} width={c.image.width} height={c.image.height} loading="lazy" className="w-full h-auto rounded-[20px] md:rounded-[24px] border border-white/10" />
+                        <img src={c.image.src} alt={c.image.alt} width={c.image.width} height={c.image.height} loading="lazy" decoding="async" className="w-full h-auto rounded-[20px] md:rounded-[24px] border border-white/10" />
                       </div>
                     )}
                   </div>
@@ -1101,10 +1161,10 @@ export function GridDemo({ columns = 12 }: { columns?: number }) {
           <motion.div
             key={i}
             style={{ gridColumn: b.col }}
-            className={`${b.h} rounded-lg bg-white/55 backdrop-blur-[1px] border border-[var(--cs-accent)]/50 flex items-center justify-center text-[11px] font-mono font-semibold text-[var(--cs-accent)]`}
+            className={`${b.h} rounded-lg bg-white/75 border border-[var(--cs-accent)]/50 flex items-center justify-center text-[11px] font-mono font-semibold text-[var(--cs-accent)]`}
             initial={{ opacity: 0, y: -16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 0.7 + i * 0.12 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 32, delay: 0.7 + i * 0.12 }}
           >
             {b.label}
           </motion.div>
@@ -1155,7 +1215,7 @@ export function HeroCards({ cards }: { cards: HeroCard[] }) {
                 rotate: depth * 3,
                 scale: 1 - depth * 0.05,
               }}
-              transition={{ type: 'spring', stiffness: 120, damping: 20, delay: reduce ? 0 : 0.5 + (n - i) * 0.08 }}
+              transition={{ type: 'spring', stiffness: 120, damping: 22, delay: reduce ? 0 : 0.5 + (n - i) * 0.08 }}
               aria-hidden={depth !== 0}
             >
               <img src={c.image.src} alt={depth === 0 ? c.image.alt : ''} width={c.image.width} height={c.image.height} fetchPriority={i === 0 ? 'high' : undefined} className="w-full aspect-video object-cover select-none" draggable={false} />
@@ -1167,7 +1227,7 @@ export function HeroCards({ cards }: { cards: HeroCard[] }) {
         <AnimatePresence mode="wait" initial={false}>
           <motion.p key={current.name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="min-w-0">
             <span className="t-heading block truncate">{current.name}</span>
-            <span className="t-label text-white/60">{current.label}</span>
+            <span className="t-label text-white/70">{current.label}</span>
           </motion.p>
         </AnimatePresence>
         <div className="flex gap-2 shrink-0" role="group" aria-label="Show project">
@@ -1177,8 +1237,10 @@ export function HeroCards({ cards }: { cards: HeroCard[] }) {
               onClick={() => { setAuto(false); setFront(i); }}
               aria-label={c.name}
               aria-pressed={i === front}
-              className={`h-2 rounded-full transition-all ${i === front ? 'w-8 bg-white' : 'w-2 bg-white/35 hover:bg-white/60'}`}
-            />
+              className="group/dot h-6 min-w-6 flex items-center justify-center"
+            >
+              <span className={`block h-2 rounded-full transition-[width,background-color] ${i === front ? 'w-8 bg-white' : 'w-2 bg-white/35 group-hover/dot:bg-white/60'}`} />
+            </button>
           ))}
         </div>
       </div>
@@ -1223,12 +1285,11 @@ export function Reel({ data, id }: { data: ReelContent; id: string }) {
     <section className="bg-[var(--cs-primary)] text-white py-24 md:py-32 px-6" id={id}>
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-7 space-y-5">
-            <Label dark>In motion</Label>
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="lg:col-span-7 space-y-5">
             <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.title}</h2>
           </motion.div>
           {data.intro && (
-            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.1 }} className="lg:col-span-5 text-white/75 text-base md:text-lg leading-relaxed">
+            <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="lg:col-span-5 text-white/75 text-base md:text-lg leading-relaxed">
               {data.intro}
             </motion.div>
           )}
@@ -1255,10 +1316,10 @@ export function Reel({ data, id }: { data: ReelContent; id: string }) {
             aria-label={data.title}
           />
           <div className="absolute left-4 bottom-4 flex gap-2">
-            <button onClick={toggle} className="rounded-full bg-black/60 backdrop-blur px-4 py-2 t-label hover:bg-black/80 transition-colors">
+            <button onClick={toggle} className="rounded-full bg-black/75 px-4 py-2 t-label hover:bg-black/80 transition-colors">
               {playing ? 'Pause' : 'Play'}
             </button>
-            <button onClick={() => setMuted((m) => !m)} className="rounded-full bg-black/60 backdrop-blur px-4 py-2 t-label hover:bg-black/80 transition-colors">
+            <button onClick={() => setMuted((m) => !m)} className="rounded-full bg-black/75 px-4 py-2 t-label hover:bg-black/80 transition-colors">
               {muted ? 'Sound on' : 'Sound off'}
             </button>
           </div>
@@ -1268,7 +1329,6 @@ export function Reel({ data, id }: { data: ReelContent; id: string }) {
           <ol className="grid grid-cols-2 md:grid-cols-5 gap-3">
             {data.chapters.map((c, i) => (
               <li key={c} className="rounded-xl border border-white/10 px-4 py-3 text-sm text-white/75">
-                <span className="t-label text-[var(--cs-soft)] tabular-nums block mb-1">{String(i + 1).padStart(2, '0')}</span>
                 {c}
               </li>
             ))}
@@ -1279,42 +1339,40 @@ export function Reel({ data, id }: { data: ReelContent; id: string }) {
   );
 }
 
-/** End of a case study: back to the work on the homepage, or straight on to the next one */
-export function NextUp({ next, onHome, onOpen }: { next: { slug: string; title: string; tagline: string; image?: CsImage; color: string }; onHome: () => void; onOpen?: (slug: string) => void }) {
+/** End of a case study: back to the full list, or straight on to the next one */
+export function NextUp({ next, onHome, onOpen, plain: noCaptions = false }: { plain?: boolean; next: { slug: string; title: string; tagline: string; image?: CsImage; color: string; ink?: boolean }; onHome: () => void; onOpen?: (slug: string) => void }) {
   const href = `/${next.slug}-casestudy`;
   const plain = (e: React.MouseEvent) => !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0;
   return (
     <nav aria-label="More case studies" className="bg-[#FAF8F5] text-[#121115] px-6 py-16 md:py-24">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
         <a
-          href="/#work"
+          href="/case-studies"
           onClick={(e) => { if (plain(e)) { e.preventDefault(); onHome(); } }}
           className="group lg:col-span-4 rounded-[28px] border border-[#121115]/15 bg-white p-8 flex flex-col justify-between gap-10 hover:border-[#121115] transition-colors"
         >
-          <span className="t-label text-[#121115]/60">All work</span>
           <span className="space-y-3">
             <span aria-hidden="true" className="w-12 h-12 rounded-full bg-[#121115] text-white flex items-center justify-center group-hover:-translate-x-1 transition-transform">←</span>
-            <span className="block text-3xl md:text-4xl font-extrabold uppercase tracking-tight leading-none">Back to home</span>
-            <span className="block text-[#121115]/60">Return to the work section</span>
+            <span className="block text-3xl md:text-4xl font-extrabold uppercase tracking-tight leading-none">All case studies</span>
+            <span className="block text-[#121115]/65">See everything in one place</span>
           </span>
         </a>
         <a
           href={href}
           onClick={(e) => { if (onOpen && plain(e)) { e.preventDefault(); onOpen(next.slug); } }}
-          className="group lg:col-span-8 relative overflow-hidden rounded-[28px] text-white p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center min-h-[320px]"
+          className={`group lg:col-span-8 relative overflow-hidden rounded-[28px] ${next.ink ? 'text-[#121115]' : 'text-white'} p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center min-h-[320px]`}
           style={{ backgroundColor: next.color }}
         >
           <span className="space-y-4 relative z-10">
-            <span className="t-label text-white/70 block">Next case study</span>
-            <span className="block font-display uppercase text-6xl md:text-7xl leading-none">{next.title}</span>
-            <span className="block text-white/75 leading-relaxed line-clamp-3">{next.tagline}</span>
+            <span className={`block font-display uppercase ${next.title.split(' ').some((w) => w.length > 9) ? 'text-5xl lg:text-7xl' : 'text-6xl md:text-7xl'} leading-none`}>{next.title}</span>
+            <span className="block opacity-85 leading-relaxed line-clamp-3">{next.tagline}</span>
             <span className="inline-flex items-center gap-3 t-label pt-2">
-              Read it
+              {noCaptions ? 'Read the next case study' : 'Read it'}
               <span aria-hidden="true" className="w-10 h-10 rounded-full bg-white text-[#121115] flex items-center justify-center group-hover:rotate-45 transition-transform">↗</span>
             </span>
           </span>
           {next.image && (
-            <img src={next.image.src} alt="" width={next.image.width} height={next.image.height} loading="lazy" className="relative w-full h-auto max-h-[260px] object-contain drop-shadow-2xl motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-[1.04] group-hover:-rotate-1" />
+            <img src={next.image.src} alt="" width={next.image.width} height={next.image.height} loading="lazy" decoding="async" className="relative w-full h-auto max-h-[260px] object-contain drop-shadow-2xl motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-[1.04] group-hover:-rotate-1" />
           )}
         </a>
       </div>

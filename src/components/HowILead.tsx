@@ -109,23 +109,20 @@ function ShipArtifact() {
   );
 }
 
-const practices: { n: string; title: string; body: string; where: string; artifact: ReactNode }[] = [
+const practices: { title: string; body: string; where: string; artifact: ReactNode }[] = [
   {
-    n: '01',
     title: 'One library, four products',
     body: 'At Hauraki I led the design team and set one direction across four Zewst products, all built on a single shared pattern library.',
     where: 'Hauraki · Design Manager',
     artifact: <LibraryArtifact />,
   },
   {
-    n: '02',
     title: "Test it, don't argue it",
     body: 'At Salams and Unita, A/B tests with the founders settled pricing and feature calls, not opinions in a meeting.',
     where: 'Salams · Unita',
     artifact: <TestsArtifact />,
   },
   {
-    n: '03',
     title: 'In the room until it ships',
     body: 'On Jobbit I ran discovery up front, then stayed with engineering through build until it shipped as scoped.',
     where: 'Axion Dynamic · Team Lead',
@@ -142,7 +139,6 @@ export function HowILead() {
         <div>
           <SectionHeader
             dark
-            label="How I lead"
             title="Three habits"
             muted="I bring to every team."
             note="Each one comes from a real team, with the company it happened at."
@@ -151,10 +147,10 @@ export function HowILead() {
           <ol className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-6">
             {practices.map((p, i) => (
               <motion.li
-                key={p.n}
+                key={p.title}
                 initial={reduce ? false : { opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: true, margin: '0px 0px -40px 0px' }}
                 transition={{ delay: i * 0.12, duration: 0.8, ease: EASE }}
                 className="group relative overflow-hidden bg-white hover:bg-ink-soft rounded-3xl md:rounded-[40px] p-3 md:p-3.5 transition-colors duration-300 flex flex-col"
               >
@@ -164,7 +160,6 @@ export function HowILead() {
                 </div>
 
                 <div className="relative px-4 md:px-5 pt-4 pb-3 lg:pt-[clamp(14px,2.4vh,22px)] flex-1 flex flex-col">
-                  <span aria-hidden="true" className="absolute right-4 md:right-5 top-3 t-display-l text-ink/10 group-hover:text-white/10 transition-colors">{p.n}</span>
                   <span className="self-start rounded-full border border-line group-hover:border-line-dark px-3 py-1 t-label text-muted group-hover:text-muted-dark transition-colors">
                     {p.where}
                   </span>

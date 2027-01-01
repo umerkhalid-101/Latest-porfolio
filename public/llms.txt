@@ -1,17 +1,29 @@
 # Muhammad Umer (Umer Khalid), Lead Product Designer and UI/UX Designer in Dubai
 
-> Muhammad Umer (also known as Umer Khalid) is a Lead Product Designer and UI/UX designer based in Dubai, UAE, with 7 years designing web and mobile products for SaaS, fintech, consumer apps, and government. He leads design teams, builds design systems, and works side by side with founders, from first design hire through acquisition. He is open to Lead Product Designer and Design Manager roles in Dubai.
+> Muhammad Umer (also known as Umer Khalid) is a Lead Product Designer and UI/UX designer based in Dubai, UAE, with 8+ years designing web and mobile products for SaaS, fintech, AI, consumer apps, and government. Umer is a Senior Design Specialist at Créo Global. He leads design teams, builds design systems, and works side by side with founders, from first design hire through acquisition. He is open to Lead Product Designer and Design Manager roles in Dubai.
 
 ## What he does
 - Product design: end-to-end product design from discovery and research to shipped UI
 - UI/UX design: user experience, interaction design, and interface design for web and mobile apps
 - Web design: marketing websites, government web portals, and SaaS dashboards
 - Design systems: Figma component libraries and design tokens built from scratch
+- AI product design: chat, insights, and admin screens for AI products, and sites that explain them
+- Bilingual design: Arabic and English interfaces, including mirrored right-to-left layouts
 - Design leadership: leading and growing design teams, setting design direction across multiple products
 
+## Questions hiring teams ask
+- Has Umer designed SaaS products? Yes: Mailmunch (email marketing), Zewst (restaurant POS, analytics and loyalty), Jobbit (supply chain ERP), and Unita (B2B business network).
+- Has Umer worked in fintech or regulated sectors? Yes: account linking, subscriptions and transactions at Truebill (now Rocket Money), and portals for government and regulated-sector clients in the UAE at MBLM.
+- Has Umer designed in Arabic and English? Yes: MBLM portals are designed in both, with mirrored layouts and type set for each language. Umer speaks English and Urdu.
+- Has Umer taken a product from early design to acquisition? Yes: Umer was the first design hire at Salams in 2018 and worked there through its acquisition by Match Group in 2023.
+- Has Umer designed AI products? Yes: allumni, MBLM's AI marketing advisor, plus the marketing site for Juno, an AI chief of staff for teams.
+- Has Umer led designers? Yes: as Design Manager at Hauraki, across four products, and as Product Team Lead at Axion Dynamic.
+- Does Umer write code? Umer is hands-on with React, Next.js and Tailwind, and built the Snapflow and DocsAlot redesign concepts as working sites.
+
 ## Experience
-- MBLM Dubai, Design Specialist (March 2026 to present): government and regulated-sector web portals in the UAE, plus an AI product website and product UI.
-- Unita Worldwide, Product Designer (October 2025 to March 2026): sole designer on a Swiss-headquartered B2B verified business network; owned the design system, discovery, and onboarding.
+- Créo Global, Senior Design Specialist (November 2026 to present), alongside Senior User Interface Designer roles at Dubai South Business Hub Free Zone and Meydan Free Zone.
+- MBLM Dubai, Design Specialist (December 2025 to November 2026): five live projects across government, regulated sectors, and AI, with a 12-column grid and a reusable UI kit.
+- Unita Worldwide, Product Designer (October 2025 to December 2025): sole designer on a pre-launch B2B marketplace for the UAE and GCC; owned the design system, discovery, and onboarding.
 - Axion Dynamic, Product Team Lead (October 2024 to September 2025): led the design team on Jobbit, an ERP platform for supply chain operations, and built a scalable Figma design system.
 - Hauraki (Zewst ecosystem), Design Manager and Senior Product Designer (September 2023 to October 2024): led the design team across four products, shipped Zewst POS to 500+ restaurant merchants, and owned the Zewards loyalty platform.
 - Mailmunch, UI/UX Designer (contract, October 2020 to June 2022): web and in-product experiences for a SaaS email marketing platform.
@@ -19,13 +31,19 @@
 - Truebill (now Rocket Money), UX Designer (contract, September 2018 to November 2019): ran 30+ usability studies; reduced account-linking drop-offs by 18%.
 
 ## Case studies
+- [All case studies](https://www.umerkhalid.co/case-studies): the full list on one page.
 - [Salams](https://www.umerkhalid.co/salams-casestudy): designing a marriage-focused matchmaking app as its only designer for five years, through the Match Group acquisition.
 - [Zewst](https://www.umerkhalid.co/zewards-casestudy): setting design direction across the four Zewst restaurant products and owning the Zewards loyalty platform; 38% more repeat visits and 2.3x faster activation.
 - [Unita](https://www.umerkhalid.co/unita-casestudy): a pre-launch B2B verified business network designed by a sole designer, including a design system built from scratch.
-- [MBLM](https://www.umerkhalid.co/mblm-casestudy): public portals for government and regulated-sector clients in the UAE at MBLM Dubai (a guided licensing journey, a reporting and guidance portal, and a mobile-first events site), designed in Arabic and English on a shared 12-column grid and UI kit; and allumni, MBLM's in-house AI marketing advisor, winner of two W3 Silver awards.
+- [MBLM](https://www.umerkhalid.co/mblm-casestudy): portals designed at MBLM Dubai for VARA (a guided licensing journey), the UAE Financial Intelligence Unit (a reporting and guidance portal) and Dubai World Trade Centre (a mobile-first events site), designed in Arabic and English on a shared 12-column grid and UI kit; and allumni, MBLM's in-house AI marketing advisor, winner of two W3 Silver awards.
 - [Juno](https://www.umerkhalid.co/juno-casestudy): the story, design system, and nine-page marketing site for Juno, an AI chief of staff for teams, rebuilt in one week around showing the product working instead of describing it.
 - [Snapflow](https://www.umerkhalid.co/snapflow-casestudy): a self-initiated redesign concept of the homepage for Snapflow, an agentic design system, designed and built as a working site in English and Spanish with scroll-driven 3D motion.
 - [DocsAlot](https://www.umerkhalid.co/docsalot-casestudy): a redesign concept of the homepage for DocsAlot, a platform for docs that people and AI agents can read: a Human / Machine switch that turns the page into the markdown agents read, a scroll story about stale docs, an interactive output diagram, and a live benchmark scan, designed and built as a working site.
+- [ADNOC](https://www.umerkhalid.co/adnoc-casestudy): Pump a tire. Pull a rope. Write in the sand. Plan a marathon. Four event projects, designed for the Abu Dhabi Grand Prix, the Liwa festival and the ADNOC Abu Dhabi Marathon. Agency: PurpleGlo.
+- [Live Aldar](https://www.umerkhalid.co/live-aldar-casestudy): Race a jet ski. Chase the fastest lap of Yas Marina. Spin for a prize. I designed seven experiences for Aldar at the Abu Dhabi Grand Prix 2026, all opened by one QR pass. Agency: PurpleGlo.
+- [Live by the Duroor](https://www.umerkhalid.co/duroor-casestudy): The Duroor is the traditional Emirati star calendar. I turned it into a year you can play. Choose the life of a pearl diver, a fisherman or a date farmer, turn the wheel, and decide what to do at each stop. Agency: PurpleGlo.
+- [Dubai Municipality](https://www.umerkhalid.co/dubai-municipality-casestudy): Travel through eight eras of Dubai. Take your photo in the old city. Then send an idea for its future to a giant LED wall. Three connected experiences for Dubai Municipality’s stand at GITEX 2026. Agency: PurpleGlo.
+- [Path 2 A2RL STEM](https://www.umerkhalid.co/a2rl-stem-casestudy): Ten touchscreen flows for Path 2 A2RL, a STEM program for students and families. Visitors tap a passport, get a hello by name, then explore drones, robotics, electric racing, a lunar rover and an underwater robot. Agency: PurpleGlo.
 
 ## Freelance projects
 Cayano, Break Thirty, Beyondhut, Folionomics, Rivas Pro Detail, and Hims.

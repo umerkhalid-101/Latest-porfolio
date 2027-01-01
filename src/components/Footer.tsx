@@ -1,6 +1,6 @@
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react';
+import { motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react';
 import { Marquee } from './Marquee';
 import { Magnetic } from './Magnetic';
 import { scrollToSmooth } from '../lib/smoothScroll';
@@ -36,6 +36,16 @@ function WordLetter({ char, index, center, pointer, show, accent = false }: { ch
 
 const columns = [
   {
+    title: 'Case studies',
+    links: [
+      { label: 'Salams', href: '/salams-casestudy' },
+      { label: 'MBLM', href: '/mblm-casestudy' },
+      { label: 'Unita', href: '/unita-casestudy' },
+      { label: 'Juno', href: '/juno-casestudy' },
+      { label: 'All case studies', href: '/case-studies' },
+    ],
+  },
+  {
     title: 'Sections',
     links: [
       { label: 'About', href: '/#about' },
@@ -44,18 +54,6 @@ const columns = [
       { label: 'Experience', href: '/#experience' },
       { label: 'Skills', href: '/#skills' },
       { label: 'Contact', href: '/#contact' },
-    ],
-  },
-  {
-    title: 'Case studies',
-    links: [
-      { label: 'Unita', href: '/unita-casestudy' },
-      { label: 'MBLM', href: '/mblm-casestudy' },
-      { label: 'Salams', href: '/salams-casestudy' },
-      { label: 'Zewst', href: '/zewards-casestudy' },
-      { label: 'Juno', href: '/juno-casestudy' },
-      { label: 'Snapflow', href: '/snapflow-casestudy' },
-      { label: 'DocsAlot', href: '/docsalot-casestudy' },
     ],
   },
   {
@@ -85,8 +83,10 @@ export function Footer() {
   // Cursor spotlight across the whole footer
   const sx = useMotionValue(-1000);
   const sy = useMotionValue(-1000);
-  const spot = useMotionTemplate`radial-gradient(520px circle at ${sx}px ${sy}px, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%)`;
-  const gridMask = useMotionTemplate`radial-gradient(360px circle at ${sx}px ${sy}px, black, transparent 75%)`;
+  // The light is one fixed picture that gets moved, so the footer never repaints as the cursor travels.
+  // Inside it the grid shifts back by the same amount, which keeps the lines still.
+  const gridX = useTransform(sx, (v) => -(((v % 56) + 56) % 56));
+  const gridY = useTransform(sy, (v) => -(((v % 56) + 56) % 56));
   const pointer = useMotionValue(-1);
   // Observe the wordmark itself: its letters start clipped above it, so they never intersect on their own
   const markRef = useRef<HTMLParagraphElement>(null);
@@ -107,24 +107,27 @@ export function Footer() {
       {/* Orange band: the hero color returns to close the page */}
       <Marquee
         items={['Open to Lead and Design Manager roles', 'Based in Dubai', "Let's talk"]}
-        baseVelocity={-3}
+        seconds={28}
         className="bg-accent text-ink t-display-l py-4 md:py-6"
       />
 
       {/* Spotlight and a faint grid it reveals */}
       {!reduce && (
         <>
-          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: spot }} />
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-40"
-            style={{
-              backgroundImage: 'linear-gradient(var(--color-line-dark) 1px, transparent 1px), linear-gradient(90deg, var(--color-line-dark) 1px, transparent 1px)',
-              backgroundSize: '56px 56px',
-              WebkitMaskImage: gridMask,
-              maskImage: gridMask,
-            }}
-          />
+          <motion.div aria-hidden="true" className="pointer-events-none absolute left-[-560px] top-[-560px] w-[1120px] h-[1120px]" style={{ x: sx, y: sy }}>
+            <div className="absolute inset-0 bg-[radial-gradient(520px_circle_at_center,color-mix(in_srgb,var(--color-accent)_22%,transparent),transparent_70%)]" />
+            <div className="absolute inset-[196px] overflow-hidden opacity-40 [mask-image:radial-gradient(360px_circle_at_center,black,transparent_75%)]">
+              <motion.div
+                className="absolute inset-0 -right-14 -bottom-14"
+                style={{
+                  x: gridX,
+                  y: gridY,
+                  backgroundImage: 'linear-gradient(var(--color-line-dark) 1px, transparent 1px), linear-gradient(90deg, var(--color-line-dark) 1px, transparent 1px)',
+                  backgroundSize: '56px 56px',
+                }}
+              />
+            </div>
+          </motion.div>
         </>
       )}
 
@@ -132,15 +135,15 @@ export function Footer() {
         {/* Contact */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-12 md:pb-16 border-b border-line-dark">
           <div>
-            <p className="flex items-center gap-3 t-label mb-5">
+            <h2 className="t-display-l">Let's build<br /><span className="text-muted-dark">something good.</span></h2>
+            <a href={`mailto:${EMAIL}`} className="inline-block t-heading mt-6 underline decoration-line-dark underline-offset-8 hover:decoration-white">{EMAIL}</a>
+            <p className="flex items-center gap-3 t-label mt-7">
               <span className="relative flex w-2.5 h-2.5" aria-hidden="true">
                 <span className="absolute inset-0 rounded-full bg-success motion-safe:animate-ping opacity-60" />
                 <span className="relative w-2.5 h-2.5 rounded-full bg-success" />
               </span>
               Open to new roles in Dubai
             </p>
-            <h2 className="t-display-l">Let's build<br /><span className="text-muted-dark">something good.</span></h2>
-            <a href={`mailto:${EMAIL}`} className="inline-block t-heading mt-6 underline decoration-line-dark underline-offset-8 hover:decoration-white">{EMAIL}</a>
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <button
@@ -206,11 +209,11 @@ export function Footer() {
         </p>
 
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-8 border-t border-line-dark t-body-s text-muted-dark">
-          <p>© 2026 Muhammad Umer.</p>
+          <p>© {new Date().getFullYear()} Muhammad Umer.</p>
           <button
             type="button"
             onClick={() => scrollToSmooth(0)}
-            className="flex items-center gap-2 t-label text-white"
+            className="flex items-center gap-2 t-label text-white py-3 -my-3"
           >
             Back to top <ArrowUp size={14} aria-hidden="true" />
           </button>

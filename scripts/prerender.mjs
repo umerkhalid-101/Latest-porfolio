@@ -9,6 +9,7 @@ const { render } = await import(pathToFileURL(resolve('.ssr/prerender.js')).href
 
 const pages = {
   'index.html': 'home',
+  'case-studies.html': 'all',
   'salams-casestudy.html': 'salams',
   'zewards-casestudy.html': 'zewards',
   'unita-casestudy.html': 'unita',
@@ -16,6 +17,11 @@ const pages = {
   'juno-casestudy.html': 'juno',
   'snapflow-casestudy.html': 'snapflow',
   'docsalot-casestudy.html': 'docsalot',
+  'adnoc-casestudy.html': 'adnoc',
+  'live-aldar-casestudy.html': 'live-aldar',
+  'duroor-casestudy.html': 'duroor',
+  'dubai-municipality-casestudy.html': 'dubai-municipality',
+  'a2rl-stem-casestudy.html': 'a2rl-stem',
 };
 
 // Animations render their starting frame (hidden, offset). Drop those inline styles

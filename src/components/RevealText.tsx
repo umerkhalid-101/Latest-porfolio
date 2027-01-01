@@ -19,7 +19,7 @@ export function RevealText({ text, className = '', delay = 0 }: { text: string; 
               className="inline-block"
               initial={{ y: '110%' }}
               animate={{ y: inView ? '0%' : '110%' }}
-              transition={{ duration: 0.9, delay: delay + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, delay: delay + i * 0.03, ease: [0.16, 1, 0.3, 1] }}
             >
               {word}
             </motion.span>

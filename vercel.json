@@ -4,6 +4,14 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/case-studies",
+      "destination": "/case-studies.html"
+    },
+    {
+      "source": "/case-studies/",
+      "destination": "/case-studies.html"
+    },
+    {
       "source": "/salams-casestudy",
       "destination": "/salams-casestudy.html"
     },
@@ -36,10 +44,6 @@
       "destination": "/zewards-casestudy.html"
     },
     {
-      "source": "/zewst-casestudy",
-      "destination": "/zewards-casestudy.html"
-    },
-    {
       "source": "/juno-casestudy",
       "destination": "/juno-casestudy.html"
     },
@@ -62,6 +66,46 @@
     {
       "source": "/docsalot-casestudy/",
       "destination": "/docsalot-casestudy.html"
+    },
+    {
+      "source": "/adnoc-casestudy",
+      "destination": "/adnoc-casestudy.html"
+    },
+    {
+      "source": "/adnoc-casestudy/",
+      "destination": "/adnoc-casestudy.html"
+    },
+    {
+      "source": "/live-aldar-casestudy",
+      "destination": "/live-aldar-casestudy.html"
+    },
+    {
+      "source": "/live-aldar-casestudy/",
+      "destination": "/live-aldar-casestudy.html"
+    },
+    {
+      "source": "/duroor-casestudy",
+      "destination": "/duroor-casestudy.html"
+    },
+    {
+      "source": "/duroor-casestudy/",
+      "destination": "/duroor-casestudy.html"
+    },
+    {
+      "source": "/dubai-municipality-casestudy",
+      "destination": "/dubai-municipality-casestudy.html"
+    },
+    {
+      "source": "/dubai-municipality-casestudy/",
+      "destination": "/dubai-municipality-casestudy.html"
+    },
+    {
+      "source": "/a2rl-stem-casestudy",
+      "destination": "/a2rl-stem-casestudy.html"
+    },
+    {
+      "source": "/a2rl-stem-casestudy/",
+      "destination": "/a2rl-stem-casestudy.html"
     },
     {
       "source": "/(.*)",
@@ -87,6 +131,16 @@
     {
       "source": "/vara-casestudy/",
       "destination": "/mblm-casestudy",
+      "permanent": true
+    },
+    {
+      "source": "/zewst-casestudy",
+      "destination": "/zewards-casestudy",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/",
       "permanent": true
     }
   ]

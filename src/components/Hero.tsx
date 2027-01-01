@@ -21,7 +21,7 @@ function Letter({ char, index, center, pointer }: { char: string; index: number;
       className="block"
       initial={{ y: "110%" }}
       animate={{ y: 0 }}
-      transition={{ duration: 1.1, delay: 0.25 + index * 0.035, ease: EASE }}
+      transition={{ duration: 0.8, delay: 0.1 + index * 0.025, ease: EASE }}
     >
       <motion.span className="block origin-bottom" style={{ y, scaleY: stretch }}>{char}</motion.span>
     </motion.span>
@@ -29,7 +29,7 @@ function Letter({ char, index, center, pointer }: { char: string; index: number;
 }
 
 /** A teammate's cursor with a name tag, wandering slowly; now and then the tag opens into a short comment */
-function Collaborator({ name, tone, className, path, delay, comments, firstComment }: { name: string; tone: 'ink' | 'white'; className: string; path: { x: number[]; y: number[] }; delay: number; comments: string[]; firstComment: number }) {
+function Collaborator({ name, tone, className, drift, delay, comments, firstComment }: { name: string; tone: 'ink' | 'white'; className: string; drift: string; delay: number; comments: string[]; firstComment: number }) {
   const ink = tone === 'ink';
   const [comment, setComment] = useState<string | null>(null);
 
@@ -53,14 +53,13 @@ function Collaborator({ name, tone, className, path, delay, comments, firstComme
     <motion.div
       className={`absolute ${className}`}
       initial={{ opacity: 0, scale: 0.6 }}
-      animate={{ opacity: 1, scale: 1, x: path.x, y: path.y }}
+      animate={{ opacity: 1, scale: 1 }}
       transition={{
         opacity: { delay, duration: 0.4 },
-        scale: { delay, type: 'spring', stiffness: 300, damping: 18 },
-        x: { delay, duration: 9, repeat: Infinity, ease: 'easeInOut' },
-        y: { delay, duration: 9, repeat: Infinity, ease: 'easeInOut' },
+        scale: { delay, type: 'spring', stiffness: 300, damping: 35 },
       }}
     >
+      <div className={`motion-safe:animate-[9s_ease-in-out_infinite] ${drift}`}>
       <svg width="22" height="22" viewBox="0 0 22 22" className="drop-shadow">
         <path d="M3 2 L3 18 L7.5 13.8 L10.5 20.5 L13.5 19.2 L10.6 12.6 L16.8 12.6 Z" fill={ink ? 'var(--color-ink)' : 'var(--color-white)'} stroke={ink ? 'var(--color-white)' : 'var(--color-ink)'} strokeWidth="1.4" strokeLinejoin="round" />
       </svg>
@@ -85,6 +84,7 @@ function Collaborator({ name, tone, className, path, delay, comments, firstComme
           )}
         </AnimatePresence>
       </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -100,7 +100,7 @@ export function Hero() {
   // Cursor depth: each layer moves a different amount
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const soft = { stiffness: 60, damping: 18 };
+  const soft = { stiffness: 140, damping: 24 };
   const bgX = useSpring(useTransform(mx, (v) => v * -14), soft);
   const bgY = useSpring(useTransform(my, (v) => v * -10), soft);
   const nameX = useSpring(useTransform(mx, (v) => v * -28), soft);
@@ -134,7 +134,7 @@ export function Hero() {
         style={{ x: bgX, y: bgY }}
         initial={{ opacity: 0, scale: 1.08 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.4, ease: EASE }}
+        transition={{ duration: 0.8, ease: EASE }}
       >
         <img src="/images/hero-bg.webp" alt="" width={1600} height={1225} fetchPriority="high" className="w-full h-full object-cover" />
       </motion.div>
@@ -178,9 +178,9 @@ export function Hero() {
           height={947}
           fetchPriority="high"
           style={{ x: personX, rotate: personRot }}
-          initial={{ y: '35%', opacity: 0 }}
+          initial={{ y: '18%', opacity: 0 }}
           animate={{ y: '0%', opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.55 }}
+          transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
           className="w-full h-full object-contain object-bottom"
         />
 
@@ -188,9 +188,9 @@ export function Hero() {
 
       {/* Multiplayer cursors drifting in the open space, like teammates in a shared file */}
       {!reduce && (
-        <div aria-hidden="true" className="hidden md:block absolute inset-0 z-30 pointer-events-none">
-          <Collaborator name="Founder" tone="ink" className="left-[13%] top-[42%]" path={{ x: [0, 40, 10, -20, 0], y: [0, -24, 30, 10, 0] }} delay={1.8} firstComment={1.5} comments={FOUNDER_LINES} />
-          <Collaborator name="Engineer" tone="white" className="left-[22%] top-[60%]" path={{ x: [0, -36, -8, 22, 0], y: [0, 20, 34, -10, 0] }} delay={2.1} firstComment={6.5} comments={ENGINEER_LINES} />
+        <div aria-hidden="true" className="hidden lg:block absolute inset-0 z-30 pointer-events-none">
+          <Collaborator name="Founder" tone="ink" className="left-[13%] top-[42%]" drift="[animation-name:drift-a]" delay={1.1} firstComment={1.5} comments={FOUNDER_LINES} />
+          <Collaborator name="Engineer" tone="white" className="left-[22%] top-[60%]" drift="[animation-name:drift-b]" delay={1.3} firstComment={6.5} comments={ENGINEER_LINES} />
         </div>
       )}
 
@@ -198,16 +198,14 @@ export function Hero() {
       <motion.a
         href="#work"
         aria-label="See my work"
-        className="hidden md:flex absolute right-[9%] top-[40%] z-30 w-36 h-36 lg:w-40 lg:h-40 items-center justify-center group"
-        initial={{ opacity: 0, scale: 0.6, rotate: -90 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ delay: 1.6, type: 'spring', stiffness: 120, damping: 14 }}
+        className="hidden lg:flex absolute right-[9%] top-[40%] z-30 w-36 h-36 lg:w-40 lg:h-40 items-center justify-center group"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.7, duration: 0.4, ease: EASE }}
       >
-        <motion.svg
+        <svg
           viewBox="0 0 160 160"
-          className="absolute inset-0 w-full h-full"
-          animate={reduce ? undefined : { rotate: 360 }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+          className="absolute inset-0 w-full h-full motion-safe:animate-[spin_18s_linear_infinite] will-change-transform"
           aria-hidden="true"
         >
           <defs>
@@ -216,7 +214,7 @@ export function Hero() {
           <text className="t-label" fill="var(--color-ink)" style={{ fontSize: 12, letterSpacing: '0.22em' }}>
             <textPath href="#hero-badge-circle">LEAD PRODUCT DESIGNER ✦ SEE THE WORK ✦ </textPath>
           </text>
-        </motion.svg>
+        </svg>
         <span className="w-14 h-14 rounded-full bg-ink text-white flex items-center justify-center motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-110 group-hover:rotate-45" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7" /></svg>
         </span>
@@ -227,12 +225,12 @@ export function Hero() {
         style={{ opacity: detailsOpacity }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.8 }}
+        transition={{ delay: 0.5, duration: 0.5, ease: 'easeOut' }}
         className="absolute inset-x-0 bottom-0 z-30 px-6 md:px-14 pb-8 md:pb-10"
       >
         <div className="max-w-[1800px] mx-auto flex items-end justify-between gap-6">
           <div className="space-y-3">
-            <p className="inline-flex items-center gap-2.5 bg-white/80 backdrop-blur-md rounded-full pl-2.5 pr-3.5 py-1 t-body-s text-ink">
+            <p className="inline-flex items-center gap-2.5 bg-white/90 rounded-full pl-2.5 pr-3.5 py-1 t-body-s text-ink">
               <span className="relative flex w-2 h-2" aria-hidden="true">
                 <span className="absolute inset-0 rounded-full bg-success motion-safe:animate-ping opacity-75" />
                 <span className="relative w-2 h-2 rounded-full bg-success" />
@@ -247,19 +245,15 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hidden md:block max-w-[340px] text-right">
+          <div className="hidden lg:block max-w-[240px] xl:max-w-[340px] text-right">
             <p className="t-body-s text-ink">
-              Product design leader in Dubai with 7 years shipping SaaS, fintech, and consumer products. I've led design teams, set direction across multi-product ecosystems, and worked side by side with founders from first design hire through acquisition.
+              8+ years designing SaaS, fintech, AI and government products. First design hire on an app Match Group acquired, then Design Manager across a four-product ecosystem. I work side by side with founders, from first idea to launch.
             </p>
             <p className="mt-4 flex items-end justify-end gap-3">
               <span className="t-label text-ink/70">Users on products<br />I've designed</span>
               <span className="t-display-m text-ink">1M+</span>
             </p>
           </div>
-          <p className="hidden">
-            <span className="t-display-m text-ink">1M+</span>
-            <span className="t-label text-ink/70 mt-1">Users on products<br />I've designed</span>
-          </p>
         </div>
       </motion.div>
     </section>

@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 const navItems = [
   { label: 'About', href: '/#about' },
-  { label: 'Work', href: '/#work' },
+  { label: 'Case studies', href: '/case-studies' },
   { label: 'How I lead', href: '/#how-i-lead' },
   { label: 'Experience', href: '/#experience' },
   { label: 'Skills', href: '/#skills' },
@@ -39,17 +39,17 @@ export function Header() {
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -24, opacity: 0 }}
         animate={{ y: hidden && !open ? -100 : 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: scrolled ? 0 : 1.2, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         className="fixed top-0 inset-x-0 z-50 px-3 md:px-6 pt-3 md:pt-4"
       >
         <div
-          className={`mx-auto flex items-center justify-between gap-4 rounded-full pl-5 pr-2 py-2 transition-[background-color,max-width,box-shadow] duration-500 ${
-            scrolled ? 'max-w-[760px] bg-ink/85 backdrop-blur-xl text-white shadow-[0_10px_30px_-12px_rgba(11,11,11,0.5)]' : 'max-w-[1800px] bg-transparent text-white'
+          className={`mx-auto flex items-center justify-between gap-4 rounded-full pl-5 pr-2 py-2 motion-safe:transition-[background-color,max-width] duration-300 ease-out ${
+            scrolled ? 'max-w-[760px] bg-ink text-white shadow-[0_10px_30px_-12px_rgba(11,11,11,0.5)]' : 'max-w-[1800px] bg-transparent text-white'
           }`}
         >
-          <a href="/" aria-label="Umer, home" className="t-display-m leading-none">UMER<span className="text-ink">.</span></a>
+          <a href="/" aria-label="Umer, home" className="t-display-m leading-none">UMER<span className={scrolled ? "text-accent" : undefined}>.</span></a>
 
           <div className="flex items-center gap-2">
             <a
@@ -119,7 +119,6 @@ export function Header() {
                       transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                       className="group flex items-baseline gap-5 py-3 md:py-4"
                     >
-                      <span className="t-label text-muted-dark tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                       <span className="t-display-l group-hover:text-accent group-hover:translate-x-3 motion-safe:transition-[color,transform] motion-safe:duration-300">{item.label}</span>
                     </motion.a>
                   </li>

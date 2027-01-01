@@ -28,7 +28,7 @@ export function NotFound() {
           initial={reduce ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="relative border-[1.5px] border-dashed border-accent bg-white/70 backdrop-blur-sm px-6 py-12 md:px-12 md:py-16"
+          className="relative border-[1.5px] border-dashed border-accent bg-white px-6 py-12 md:px-12 md:py-16"
         >
           {['-left-[5px] -top-[5px]', '-right-[5px] -top-[5px]', '-left-[5px] -bottom-[5px]', '-right-[5px] -bottom-[5px]'].map((pos) => (
             <span key={pos} aria-hidden="true" className={`absolute h-2.5 w-2.5 border-[1.5px] border-accent bg-white ${pos}`} />

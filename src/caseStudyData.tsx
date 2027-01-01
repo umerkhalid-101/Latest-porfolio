@@ -6,9 +6,9 @@ import type { CaseStudy, CsImage } from './components/CaseStudyTemplate';
 export const salams: CaseStudy = {
   slug: 'salams',
   title: 'Salams',
-  tagline: 'Designing a marriage-focused matchmaking app from the ground up, across onboarding, trust, retention, and monetization, through to the Match Group acquisition in 2023.',
+  tagline: 'I was the first design hire on a matchmaking app built for marriage. I designed it from the ground up, from onboarding and trust to retention and monetization, until Match Group acquired it in 2023.',
   // Salams pink for every fill; a deeper shade of it for text on light backgrounds, so it stays readable
-  theme: { primary: '#FF5186', accent: '#D42A60', soft: '#FF8FAB', highlight: '#FF5186', cream: '#FFFDEE', tint: '#EEF7D2' },
+  theme: { primary: '#FF5186', inkOnPrimary: true, accent: '#D42A60', soft: '#FF8FAB', highlight: '#FF5186', cream: '#FFFDEE', tint: '#EEF7D2' },
   roles: [
     { label: 'Role', value: 'Junior UX Designer to Senior Product Designer' },
     { label: 'Platform', value: 'iOS & Android' },
@@ -29,7 +29,7 @@ export const salams: CaseStudy = {
     highlights: [
       <>Users were <mark className="bg-[#FF5186]/20 font-bold px-1 rounded">more serious than Tinder users</mark>. They wanted depth, not just swiping. Every interaction carried the weight of a potential life decision.</>,
       <>Ghosting carried <mark className="bg-[#FF5186]/20 font-bold px-1 rounded">real cultural weight</mark>. Being ignored after connecting felt disrespectful in a way that a generic dating app never accounts for.</>,
-      <>Many users had <mark className="bg-[#FF5186]/20 font-bold px-1 rounded">family involved in their search</mark>. Trust and legitimacy weren't nice to have features. They were the product itself.</>,
+      <>Many users had <mark className="bg-[#FF5186]/20 font-bold px-1 rounded">family involved in their search</mark>. Trust and legitimacy weren't extras. They were the product.</>,
     ],
   },
   problem: {
@@ -40,7 +40,7 @@ export const salams: CaseStudy = {
     ],
   },
   mattered: [
-    { label: 'Why it mattered?', statement: '60 to 70% of new users were dropping off during onboarding before ever seeing a single profile.', note: '↓ Brought down to 40% after redesign' },
+    { label: 'Why it mattered', statement: '60 to 70% of new users were dropping off during onboarding before ever seeing a single profile.', note: '↓ Brought down to 40% after redesign' },
     { label: 'The cultural reality', statement: "Ghosting someone on a Muslim marriage app doesn't just hurt. In this community, it's disrespectful and it was destroying retention.", note: '→ Led to the anti-ghosting mechanic' },
   ],
   quote: {
@@ -59,7 +59,7 @@ export const salams: CaseStudy = {
     image: { src: '/images/salams-07.webp', alt: 'The Salams app, built for Muslim users seeking marriage', width: 800, height: 991 },
   },
   strategy: {
-    statement: <><span className="font-extrabold">Salams</span> aims to provide a <span className="font-extrabold">holistic platform for Muslim matchmaking</span> by offering a tailored experience built on trust, depth, and genuine intention.</>,
+    statement: <><span className="font-extrabold">Salams</span> is a matchmaking app for <span className="font-extrabold">Muslims who are looking for marriage</span>, built on trust, depth, and genuine intention.</>,
     screens: [
       { image: { src: '/images/salams-08.webp', alt: 'Redesigned onboarding screen', width: 800, height: 1444 }, caption: 'A redesigned onboarding with progressive disclosure, simplified steps, and a modern visual identity that signals trust from screen one.' },
       { image: { src: '/images/salams-09.webp', alt: 'Selfie verification screen', width: 800, height: 1444 }, caption: 'ID verification badge and selfie verification, surfaced prominently on every profile card to rebuild community trust at scale.' },
@@ -72,7 +72,7 @@ export const salams: CaseStudy = {
     image: { src: '/images/salams-11.webp', alt: 'User interview call screenshots', width: 1485, height: 837 },
   },
   synthesis: {
-    label: '// 1 Onboarding Drop-off',
+    label: 'Onboarding drop-off',
     title: 'The flow was asking too much, too soon.',
     points: ['Users wanted to see profiles before committing personal details.', 'Fields like "sect" and "income" felt intrusive on first use.', 'Progress indicators were absent, so the end felt unknowable.'],
     quote: 'I stopped using the app because I matched with someone who turned out to be completely fake. There was nothing to tell me they were real before I invested time in them.',
@@ -88,24 +88,24 @@ export const salams: CaseStudy = {
     image: { src: '/images/salams-12.webp', alt: 'Insights affinity mapping diagram', width: 2000, height: 1447 },
   },
   ethos: {
-    title: 'Building the brand ethos.',
+    title: 'The principles behind the brand.',
     principles: [
       { title: 'Safety over speed.', body: "We verify every user with selfie and ID checks. Trust isn't a feature you toggle on. It's the foundation the whole product is built on.", icon: ShieldCheck },
       { title: 'Respect is the floor.', body: "Ghosting isn't allowed here. Every user deserves a response. Our mechanics enforce dignity, not just good manners.", image: { src: '/images/salams-14.webp', alt: '', width: 200, height: 200 } },
-      { title: 'Your goal is our goal.', body: "We're committed to helping you find a life partner. Every upsell, every feature, every flow is designed to serve that goal not extract from it.", image: { src: '/images/salams-15.webp', alt: '', width: 200, height: 200 } },
+      { title: 'Your goal is our goal.', body: "We're committed to helping you find a life partner. Every upsell, every feature, every flow is designed to serve that goal, not extract from it.", image: { src: '/images/salams-15.webp', alt: '', width: 200, height: 200 } },
     ],
   },
   solutions: {
     modules: [
       { tag: 'REDESIGNED ONBOARDING', title: 'Redesigned Onboarding', image: { src: '/images/salams-16.webp', alt: 'Redesigned onboarding high fidelity screen', width: 800, height: 1501 }, body: (
         <>
-          <p>Shortened the number of steps significantly and removed fields that created friction before users had a reason to trust us. Progressive disclosure means users build their profile over time, not all at once on day one.</p>
+          <p>I cut the number of steps and removed fields that created friction before users had a reason to trust us. Progressive disclosure means users build their profile over time, not all at once on day one.</p>
           <p>The UI redesign also sent a new signal: this isn't Tinder. Clean typography, warm tones, and a clear sense of progress made the experience feel serious and modern from the first screen.</p>
         </>
       ) },
       { tag: 'SECURITY FLOW', title: 'ID Verification & Trust System', image: { src: '/images/salams-17.webp', alt: 'ID verification high fidelity screen', width: 800, height: 1501 }, body: (
         <>
-          <p>Selfie verification tied directly to profile creation. The ID verification badge appears on every profile card not as a one-time gate, but as a constant, visible signal throughout the entire app experience.</p>
+          <p>Selfie verification tied directly to profile creation. The ID verification badge appears on every profile card. It isn't a one-time gate. It is a signal people see all through the app.</p>
           <p>The reporting and blocking flows were also completely redesigned to feel useful rather than futile, and to surface in context rather than buried in settings.</p>
         </>
       ) },
@@ -125,7 +125,7 @@ export const salams: CaseStudy = {
   },
   designSystem: {
     title: 'Building a Design System',
-    body: <p>Building a design system made the non-linear, iterative process much smoother. Creating color and typography tokens, and reusable components allowed me to make consistent updates across the product.</p>,
+    body: <p>I built a design system so changes stayed consistent. Color and type tokens and reusable components let me update the whole product from one place.</p>,
     images: [
       { src: '/images/salams-20.webp', alt: 'Salams design system: icons and foundational tokens', width: 2000, height: 948 },
       { src: '/images/salams-21.webp', alt: 'Salams design system: interactive components and buttons', width: 2000, height: 563 },
@@ -297,22 +297,21 @@ export const zewards: CaseStudy = {
 export const mblm: CaseStudy = {
   slug: 'mblm',
   title: 'MBLM',
-  tagline: "Government websites people have to use, and an AI product people choose to. At MBLM Dubai, I designed public portals for government and regulated-sector clients in the UAE, plus allumni, MBLM's award-winning AI marketing advisor.",
+  tagline: "Government websites people have to use, and an AI product people choose to. At MBLM Dubai, I designed portals for VARA, the UAE Financial Intelligence Unit and Dubai World Trade Centre, plus allumni, MBLM's award-winning AI marketing advisor.",
   // MBLM's near-black, one copper accent, a pale copper, and two light neutrals
-  theme: { primary: '#161616', accent: '#B8572A', soft: '#F2C9A8', highlight: '#FFFFFF', cream: '#FFFFFF', tint: '#FAF8F5' },
+  theme: { primary: '#161616', accent: '#A84C22', soft: '#F2C9A8', highlight: '#FFFFFF', cream: '#FFFFFF', tint: '#FAF8F5' },
   roles: [
     { label: 'Role', value: 'Design Specialist' },
     { label: 'Agency', value: 'MBLM Dubai' },
-    { label: 'Year', value: '2026' },
-    { label: 'Work', value: 'Government portals, 1 AI product' },
+    { label: 'Years', value: '2025 to 2026' },
+    { label: 'Work', value: '3 portals, 1 AI product' },
   ],
-  // Client work is shown as abstract wireframes, never screenshots or links
-  heroImage: { src: '/images/mblm-regulation.svg', alt: 'Abstract wireframe of a five-step application with saved progress', width: 960, height: 540 },
+  heroImage: { src: '/images/mblm-vara.webp', alt: 'VARA, Virtual Assets Regulatory Authority', width: 960, height: 540 },
   heroCards: [
-    { name: 'Regulation', label: 'Website and licensing portal', image: { src: '/images/mblm-regulation.svg', alt: 'Abstract wireframe of a five-step application with saved progress and an error state', width: 960, height: 540 } },
-    { name: 'Compliance', label: 'Reporting and guidance portal', image: { src: '/images/mblm-compliance.svg', alt: 'Abstract wireframe of audience tabs, a report button, and a filterable guidance library', width: 960, height: 540 } },
-    { name: 'Events', label: 'Events and venue website', image: { src: '/images/mblm-events.svg', alt: 'Abstract wireframe of a mobile events calendar and an enquiry form', width: 960, height: 540 } },
-    { name: 'allumni', label: "MBLM's in-house AI product", image: { src: '/images/mblm-allumni.svg', alt: 'Abstract composition of glass shapes and a giant allumni wordmark on black', width: 960, height: 540 } },
+    { name: 'VARA', label: 'Website and licensing portal', image: { src: '/images/mblm-vara.webp', alt: 'VARA, Virtual Assets Regulatory Authority', width: 960, height: 540 } },
+    { name: 'Financial Intelligence Unit', label: 'Government portal', image: { src: '/images/mblm-fiu.webp', alt: 'Financial Intelligence Unit, UAE', width: 960, height: 540 } },
+    { name: 'Dubai World Trade Centre', label: 'Events and venue website', image: { src: '/images/mblm-dwtc.webp', alt: 'Dubai World Trade Centre', width: 960, height: 540 } },
+    { name: 'allumni', label: "MBLM's in-house AI product", image: { src: '/images/allumni-site-hero.webp', alt: 'The allumni homepage: The AI marketing advisor, built for brands, above a giant allumni wordmark on black.', width: 2000, height: 1250 } },
   ],
   context: {
     title: 'Government websites are the front door to the law.',
@@ -323,13 +322,12 @@ export const mblm: CaseStudy = {
       </>
     ),
     highlights: [
-      <>Arabic and English, designed with <mark className="bg-[#B8572A]/10 text-[#B8572A] font-bold px-1 rounded">equal care</mark>.</>,
-      <>Usable by <mark className="bg-[#B8572A]/10 text-[#B8572A] font-bold px-1 rounded">everyone</mark>, not just the average user.</>,
-      <>Signed off by <mark className="bg-[#B8572A]/10 text-[#B8572A] font-bold px-1 rounded">legal, comms, and leadership</mark> before it ships.</>,
+      <>Arabic and English, designed with <mark className="bg-[#B8572A]/10 text-[#A84C22] font-bold px-1 rounded">equal care</mark>.</>,
+      <>Usable by <mark className="bg-[#B8572A]/10 text-[#A84C22] font-bold px-1 rounded">everyone</mark>, not just the average user.</>,
+      <>Signed off by <mark className="bg-[#B8572A]/10 text-[#A84C22] font-bold px-1 rounded">legal, comms, and leadership</mark> before it ships.</>,
     ],
   },
   problem: {
-    image: { src: '/images/mblm-users.svg', alt: 'Three people who arrive with a job to do: a founder abroad who needs a licence, a compliance officer filing a report, and an event visitor planning a trip', width: 800, height: 880 },
     questions: [
       { q: 'Who is the user?', a: 'Never one person. A founder abroad reading local regulations for the first time, a compliance officer filing a report, a visitor planning a trip to an event. Each arrives with a job to do, not curiosity.' },
       { q: 'Why is government design hard?', a: 'The content is dense and legally exact, so I couldn’t simplify by cutting words. Instead, I simplified the path: what to read first, what to do next, and where you are in the process.' },
@@ -337,46 +335,47 @@ export const mblm: CaseStudy = {
     ],
   },
   projects: {
-    title: 'Three kinds of pressure.',
-    intro: 'Each project had a different audience and a different reason the stakes were high.',
+    title: 'Three portals, three kinds of pressure.',
+    intro: 'Each client had a different audience and a different reason the stakes were high.',
     items: [
       {
-        name: 'Regulation',
-        full: 'Website and licensing portal',
+        name: 'VARA',
+        full: 'Virtual Assets Regulatory Authority, Dubai',
         sector: 'Regulator',
-        image: { src: '/images/mblm-regulation.svg', alt: 'Abstract wireframe of a five-step application with saved progress and an error state', width: 960, height: 540 },
-        challenge: 'Businesses from around the world needed to understand complex rules and start a long, high-stakes application. One wrong step costs time and money.',
+        image: { src: '/images/mblm-vara.webp', alt: 'VARA, Virtual Assets Regulatory Authority', width: 960, height: 540 },
+        challenge: 'Virtual asset firms from around the world come to VARA to understand Dubai’s rules and start a license. The rules are long and exact, and one wrong step costs time and money.',
         moves: [
-          'Turn dense regulation into a guided path, with clear progress, the ability to pick up where you left off, and a way back on track when something goes wrong.',
-          'Build every page from a shared kit of forms, tables, and filters so the experience stays consistent.',
+          'Turned licensing into a five-step guide. Applicants can pick up where they left off and get back on track when something goes wrong.',
+          'Redesigned the public website, from the homepage to the internal page templates, on desktop and mobile.',
+          'Built one UI kit for forms, tables, the step wizard, search and filters.',
         ],
-        tags: ['Guided journeys', 'Reusable UI kit', 'Desktop and mobile'],
+        tags: [],
       },
       {
-        name: 'Compliance',
-        full: 'Reporting and guidance portal',
-        sector: 'Regulated sector',
-        image: { src: '/images/mblm-compliance.svg', alt: 'Abstract wireframe of audience tabs, a report button, and a filterable guidance library', width: 960, height: 540 },
-        challenge: 'An expert, busy audience needed to complete serious reporting tasks and find the right guidance fast.',
+        name: 'FIU',
+        full: 'Financial Intelligence Unit, UAE',
+        sector: 'Financial crime',
+        image: { src: '/images/mblm-fiu.webp', alt: 'Financial Intelligence Unit, UAE', width: 960, height: 540 },
+        challenge: 'Banks, exchange houses and other reporting entities come here to report suspicious transactions and find guidance. They are expert, busy, and need the right document fast.',
         moves: [
-          'Organize the experience around who you are and what you need to do, not around the org chart.',
-          'Keep the most important action one click away, and make guidance easy to filter.',
-          'Keep the visual tone restrained and high contrast to match the seriousness of the work.',
+          'Organized the site around who you are and what you need to do, not around the org chart.',
+          'Kept reporting one click away, and made the guidance library easy to filter.',
+          'Kept the look restrained and high contrast, to match how serious the work is.',
         ],
-        tags: ['Audience-first navigation', 'Guidance library', 'Accessibility'],
+        tags: [],
       },
       {
-        name: 'Events',
-        full: 'Events and venue website',
+        name: 'DWTC',
+        full: 'Dubai World Trade Centre',
         sector: 'Events and venues',
-        image: { src: '/images/mblm-events.svg', alt: 'Abstract wireframe of a mobile events calendar and an enquiry form', width: 960, height: 540 },
-        challenge: 'Visitors, exhibitors, and organizers all needed different things from the same experience, often in a hurry and often on a phone.',
+        image: { src: '/images/mblm-dwtc.webp', alt: 'Dubai World Trade Centre', width: 960, height: 540 },
+        challenge: 'Visitors, exhibitors and event organizers all need something different from the same site, often in a hurry and often on a phone.',
         moves: [
-          'Split journeys by audience at the top level.',
-          'Design a fast-scanning, filterable events calendar for mobile, and keep practical info one tap away.',
-          'Design enquiry flows that ask only what the team needs to respond.',
+          'Split the journeys by audience at the top level.',
+          'Designed an events calendar with filters by date and sector, built to scan quickly on mobile.',
+          'Designed an inquiry path for organizers that asks only what the venue team needs to respond.',
         ],
-        tags: ['Multi-audience', 'Events calendar', 'Mobile first'],
+        tags: [],
       },
     ],
   },
@@ -399,39 +398,35 @@ export const mblm: CaseStudy = {
       { label: 'Recognition', value: 'W3 Silver, two categories' },
     ],
     color: '#5B3DF5',
-    // No public link or product screenshots until MBLM signs off; the visuals are abstract
+    link: { href: 'https://www.allumni.ai/', label: 'Visit allumni.ai' },
     chapters: [
       {
-        tag: 'Website',
         problem: 'Every AI tool looks like a chat window',
         title: 'Sell it as a brand first',
         text: 'A black stage, floating glass shapes, and a giant wordmark present allumni as a brand you’d trust with yours, not another chatbot.',
-        image: { src: '/images/mblm-allumni.svg', alt: 'Abstract composition: glass shapes floating on a black stage above a giant allumni wordmark.', width: 960, height: 540 },
+        image: { src: '/images/allumni-site-hero.webp', alt: 'The allumni homepage: The AI marketing advisor, built for brands, above a giant allumni wordmark on black.', width: 2000, height: 1250 },
       },
       {
-        tag: 'Product',
         problem: 'An AI is only as good as the context you give it',
         title: 'Make context effortless to give',
         text: 'Adding documents, images, and decks became a single gesture, and they stay visible for the whole conversation, so people always know what allumni is working from.',
-        sequence: [
-          { image: { src: '/images/allumni-abstract-drop.svg', alt: 'Abstract wireframe: a file dragged over a conversation shows a drop target.', width: 1040, height: 560 }, caption: 'Drop files anywhere in the conversation.' },
-          { image: { src: '/images/allumni-abstract-composer.svg', alt: 'Abstract wireframe: attached images, documents, and files held above the prompt.', width: 1040, height: 560 }, caption: 'Review everything before you send.' },
-          { image: { src: '/images/allumni-abstract-attachments.svg', alt: 'Abstract wireframe: a conversation with an attachments panel on the right.', width: 1040, height: 560 }, caption: 'Keep it in view while you chat.' },
-        ],
+        image: { src: '/images/allumni-app-composer.webp', alt: 'The allumni composer holding a grid of attached images, documents, PDFs and zip files above the prompt.', width: 1040, height: 560 },
       },
       {
-        tag: 'Product',
         problem: 'A blank prompt is hard to start from',
         title: 'Start from a task, not a prompt',
         text: 'Repeat jobs like campaign plans, reports, and social posts became shortcuts, with favorites on top and color coding, so a team’s most common work is one click away.',
-        image: { src: '/images/allumni-abstract-shortcuts.svg', alt: 'Abstract wireframe: color-coded favorite shortcuts above more shortcuts.', width: 960, height: 540 },
+        sequence: [
+          { image: { src: '/images/allumni-phone-pinned.webp', alt: 'allumni on a phone: pinned shortcuts such as Campaign Planner, Brand Strategy and Moodboards in color-coded tiles.', width: 960, height: 1290 }, caption: 'Pin the jobs you repeat.' },
+          { image: { src: '/images/allumni-phone-options.webp', alt: 'allumni on a phone: the Brand Strategy shortcut menu with edit, share, schedule and link options.', width: 960, height: 1290 }, caption: 'Edit, share or link a shortcut.' },
+          { image: { src: '/images/allumni-phone-schedule.webp', alt: 'allumni on a phone: scheduling a shortcut to run every Monday at 10:00 AM.', width: 960, height: 1290 }, caption: 'Or let it run on a schedule.' },
+        ],
       },
       {
-        tag: 'Product',
         problem: 'Teams couldn’t see what the AI knew',
         title: 'Turn a brand into a checklist',
         text: 'The brand model breaks a brand into parts, from promise and mission to personality, each with a clear status, so teams see at a glance what’s learned and what’s missing.',
-        image: { src: '/images/allumni-abstract-brand-model.svg', alt: 'Abstract wireframe: brand parts listed with learned or missing status.', width: 960, height: 540 },
+        image: { src: '/images/allumni-brand-model-card.webp', alt: 'The allumni brand model screen, listing each part of a brand with a status check.', width: 1120, height: 700 },
       },
     ],
   },
@@ -439,12 +434,10 @@ export const mblm: CaseStudy = {
     title: 'One grid, one kit, every portal.',
     body: <p>I built a 12-column layout system with engineering, set typography and responsive guidelines for Arabic and English, and turned recurring patterns into a reusable UI kit. That foundation kept MBLM's portal projects consistent, so new pages started from approved parts.</p>,
     chips: ['Forms', 'Tables', 'Step wizard', 'Search and filters', 'Arabic and English type', 'Responsive guidelines'],
-    columns: 12,
-    images: [{ src: '/images/mblm-ui-kit.svg', alt: 'Abstract UI kit sheet: buttons in English and Arabic, input states, the step wizard, a status table, search and filters, and Latin and Arabic type', width: 1600, height: 1000 }],
   },
   leadership: {
-    roleAndTeam: <p>I joined MBLM Dubai as a Design Specialist in March 2026. I owned portal design across desktop and mobile for government clients, worked with engineering on the layout system and UI kit, and designed the website and product UI for allumni.</p>,
-    bet: <p>Government users don't browse, they comply. When a required task is confusing, the cost is real: delayed licences, missed reports, and calls to support. The bet was that a clear path, saved progress, and one shared system would do more for these clients than any visual flourish.</p>,
+    roleAndTeam: <p>I was a Design Specialist at MBLM Dubai from December 2025 to November 2026. I owned portal design across desktop and mobile for government clients, worked with engineering on the layout system and UI kit, and designed the website and product UI for allumni.</p>,
+    bet: <p>Government users don't browse, they comply. When a required task is confusing, the cost is real: delayed licenses, missed reports, and calls to support. The bet was that a clear path, saved progress, and one shared system would do more for these clients than any visual flourish.</p>,
     hardCall: <p>Whether to design Arabic as a mirror of English or as an equal. Mirroring is faster, but Arabic runs longer and reads right to left, so mirrored pages break after translation. I pushed to design key templates in both directions from the start. It cost time up front, and saved rework on every page after.</p>,
     howILed: (
       <ul>
@@ -457,7 +450,7 @@ export const mblm: CaseStudy = {
     outcome: <p>The guided application, UI kit, and grid became the foundation for MBLM's other government portals, and allumni, MBLM's in-house AI product, went on to win W3 Silver in two categories.</p>,
     differently: { pending: 'What you would do differently, looking back.' },
   },
-  footerFacts: ['Agency: MBLM Dubai', 'Clients: government and regulated sector', 'In-house product: allumni'],
+  footerFacts: ['Agency: MBLM Dubai', 'Clients: VARA, FIU, DWTC', 'In-house product: allumni'],
 };
 
 const junoShot = (name: string, alt: string): CsImage => ({ src: `/images/juno-${name}.webp`, alt, width: 1600, height: 1000 });
@@ -611,11 +604,11 @@ export const unita: CaseStudy = {
   title: 'Unita',
   tagline: 'B2B directories all look the same: grey lists of listings nobody can vouch for. As the sole designer, I made Unita stand out on the two things they get wrong, trust and finding, and made a directory feel like an app people want to open.',
   // Unita's dark teal, one teal accent, a pale teal, and two light neutrals
-  theme: { primary: '#0A2E2E', accent: '#0E7C7B', soft: '#BFEDEA', highlight: '#FFFFFF', cream: '#FFFFFF', tint: '#FAF8F5' },
+  theme: { primary: '#0A2E2E', accent: '#0C706F', soft: '#BFEDEA', highlight: '#FFFFFF', cream: '#FFFFFF', tint: '#FAF8F5' },
   roles: [
     { label: 'Role', value: 'Sole Product Designer' },
     { label: 'Industry', value: 'B2B verified business network' },
-    { label: 'Years', value: '2025 to 2026' },
+    { label: 'Year', value: '2025' },
     { label: 'Scope', value: '10+ modules' },
   ],
   live: { href: 'https://unitaw.com/', label: 'Visit the live site' },
@@ -629,9 +622,9 @@ export const unita: CaseStudy = {
       </>
     ),
     highlights: [
-      <>Make verification <mark className="bg-[#0E7C7B]/10 text-[#0E7C7B] font-bold px-1 rounded">visible, not a footnote</mark>.</>,
-      <>Replace ten filters with <mark className="bg-[#0E7C7B]/10 text-[#0E7C7B] font-bold px-1 rounded">one question</mark>.</>,
-      <>Make a directory feel like <mark className="bg-[#0E7C7B]/10 text-[#0E7C7B] font-bold px-1 rounded">an app, not a database</mark>.</>,
+      <>Make verification <mark className="bg-[#0E7C7B]/10 text-[#0C706F] font-bold px-1 rounded">visible, not a footnote</mark>.</>,
+      <>Replace ten filters with <mark className="bg-[#0E7C7B]/10 text-[#0C706F] font-bold px-1 rounded">one question</mark>.</>,
+      <>Make a directory feel like <mark className="bg-[#0E7C7B]/10 text-[#0C706F] font-bold px-1 rounded">an app, not a database</mark>.</>,
     ],
   },
   contrast: {
@@ -711,7 +704,7 @@ export const unita: CaseStudy = {
     ],
   },
   leadership: {
-    roleAndTeam: <p>I was the sole designer from October 2025 to March 2026, working directly with the founders and engineering. I owned product direction, scope, and delivery across 10+ modules, from discovery through the design system.</p>,
+    roleAndTeam: <p>I was the sole designer from October to December 2025, working directly with the founders and engineering. I owned product direction, scope, and delivery across 10+ modules, from discovery through the design system.</p>,
     bet: <p>A directory only has value once businesses are on it, and buyers only use it if they trust what they find. The bet was that making verification visible, and making Unita feel like an app instead of a database, would win both sides before launch.</p>,
     hardCall: { pending: 'One decision with tradeoffs, who disagreed, and how it was resolved. A candidate: what the pricing and dedicated-offering A/B tests showed, and what you chose to launch with.' },
     howILed: (
@@ -855,9 +848,9 @@ export const docsalot: CaseStudy = {
       </>
     ),
     highlights: [
-      <>Land the main idea in <mark className="bg-[#2563EB]/10 text-[#2563EB] font-bold px-1 rounded">the first 3 seconds</mark>.</>,
-      <>Show "agent-readable", <mark className="bg-[#2563EB]/10 text-[#2563EB] font-bold px-1 rounded">don't claim it</mark>.</>,
-      <>One clear path: <mark className="bg-[#2563EB]/10 text-[#2563EB] font-bold px-1 rounded">Try DocsAlot</mark>.</>,
+      <>Land the main idea in <mark className="bg-[#2563EB]/10 text-[#1D58D8] font-bold px-1 rounded">the first 3 seconds</mark>.</>,
+      <>Show "agent-readable", <mark className="bg-[#2563EB]/10 text-[#1D58D8] font-bold px-1 rounded">don't claim it</mark>.</>,
+      <>One clear path: <mark className="bg-[#2563EB]/10 text-[#1D58D8] font-bold px-1 rounded">Try DocsAlot</mark>.</>,
     ],
   },
   beforeAfter: {

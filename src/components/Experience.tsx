@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useMotionTemplate, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { scrollToSmooth } from '../lib/smoothScroll';
 import { SectionHeader } from './SectionHeader';
 
@@ -23,7 +23,8 @@ type Job = {
   roles: Role[];
   description: string;
   logo: string;
-  logoUrl: string;
+  /** No logo file yet: the pass shows the name in type instead */
+  logoUrl?: string;
   current?: boolean;
   caseStudy?: string;
 };
@@ -34,7 +35,7 @@ const experiences: Job[] = [
     company: "Truebill (now Rocket Money)",
     name: "Truebill", tagline: "Now Rocket Money",
     code: "TRB", from: "Sep 2018", to: "Nov 2019", span: "1y 3m", path: "Contract",
-    location: "Remote contract",
+    location: "California, remote",
     roles: [{ title: "UX Designer (Contract)", dates: "September 2018 to November 2019", duration: "1 year 3 months" }],
     description: "Ran 30+ usability and validation studies across account linking, subscription detection, and transactions. Improved financial data accuracy by 22% and reduced account-linking drop-offs by 18%.",
     logo: "Rocket Money",
@@ -51,7 +52,7 @@ const experiences: Job[] = [
       { title: "User Experience Designer", dates: "September 2019 to December 2021", duration: "2 years 4 months" },
       { title: "Junior UX Designer", dates: "May 2018 to August 2019", duration: "1 year 4 months" }
     ],
-    description: "First design hire on a small team building the app from the ground up. Grew into Senior as it scaled past a million users, led the full app redesign, and worked with the founders through the Match Group acquisition.",
+    description: "First design hire on a Muslim matchmaking app. Built its first design system as it passed a million users, led the full redesign, ran pricing and feature tests, and worked with the founders through the Match Group acquisition.",
     logo: "Salams",
     logoUrl: "/images/timeline-02.webp",
     caseStudy: "/salams-casestudy"
@@ -72,13 +73,13 @@ const experiences: Job[] = [
     company: "Hauraki (Zewst ecosystem)",
     name: "Hauraki", tagline: "Zewst ecosystem",
     code: "HRK", from: "Sep 2023", to: "Oct 2024", span: "1y 2m", path: "Senior → Manager",
-    location: "Remote",
+    location: "Lahore, Pakistan",
     total: "1 year 2 months",
     roles: [
       { title: "Design Manager", dates: "February 2024 to October 2024", duration: "9 months" },
       { title: "Senior Product Designer", dates: "September 2023 to February 2024", duration: "6 months" }
     ],
-    description: "Led the design team and set design direction across four products. Shipped Zewst POS to 500+ restaurant merchants and owned the Zewards loyalty platform end to end.",
+    description: "Led the design team across four restaurant products on one pattern library. Designed Zewst POS, which grew to 500+ merchants, and owned the Zewards loyalty platform end to end.",
     logo: "Hauraki",
     logoUrl: "/images/timeline-03.webp",
     caseStudy: "/zewards-casestudy"
@@ -90,99 +91,113 @@ const experiences: Job[] = [
     code: "AXD", from: "Oct 2024", to: "Sep 2025", span: "1y", path: "Team Lead",
     location: "Lahore, Pakistan",
     roles: [{ title: "Product Team Lead", dates: "October 2024 to September 2025", duration: "1 year" }],
-    description: "Led the design team on Jobbit, an ERP platform for supply chain operations, from discovery through delivery, and built a scalable Figma design system.",
+    description: "Led product and design on Jobbit, a supply chain ERP, from founder interviews and prototypes through delivery. Built the Figma design system engineering worked from.",
     logo: "Axion Dynamic",
     logoUrl: "/images/timeline-05.webp",
   },
   {
-    years: "2025 to 2026",
+    years: "2025",
     company: "Unita Worldwide",
     name: "Unita Worldwide",
-    code: "UNT", from: "Oct 2025", to: "Mar 2026", span: "6m", path: "Product Designer",
-    location: "Dubai, United Arab Emirates",
-    roles: [{ title: "Product Designer", dates: "October 2025 to March 2026", duration: "6 months" }],
-    description: "Sole designer on a Swiss-headquartered B2B verified business network with offices in Geneva, Tirana, and Dubai. Owned the design system, discovery, and onboarding, and ran pricing tests with the founders.",
+    code: "UNT", from: "Oct 2025", to: "Dec 2025", span: "3m", path: "Product Designer",
+    location: "Dubai, UAE",
+    roles: [{ title: "Product Designer", dates: "October 2025 to December 2025", duration: "3 months" }],
+    description: "Sole designer on a pre-launch B2B marketplace for the UAE and GCC. Owned direction and delivery with the founders across 10+ modules, built the design system from scratch, and ran pricing tests to decide what to launch with.",
     logo: "Unita",
     logoUrl: "/images/timeline-06.webp",
     caseStudy: "/unita-casestudy"
   },
   {
-    years: "2026 to now",
+    years: "2025 to 2026",
     company: "MBLM Dubai",
     name: "MBLM",
-    code: "MBL", from: "Mar 2026", to: "Now", span: "Ongoing", path: "Design Specialist",
-    location: "Dubai, United Arab Emirates",
-    roles: [{ title: "Design Specialist", dates: "March 2026 to Present" }],
-    description: "Designing government and regulated-sector web portals in the UAE, plus an AI product website and product UI.",
+    code: "MBL", from: "Dec 2025", to: "Nov 2026", span: "1y", path: "Design Specialist",
+    location: "Dubai, UAE",
+    roles: [{ title: "Design Specialist", dates: "December 2025 to November 2026", duration: "1 year" }],
+    description: "Designed five live projects across government, regulated sectors, and AI, on desktop and mobile. Built a 12-column grid with engineering and a reusable UI kit for bilingual portals.",
     logo: "MBLM",
     logoUrl: "/images/timeline-07.webp",
-    current: true,
     caseStudy: "/mblm-casestudy"
+  },
+  {
+    years: "2026 to now",
+    company: "Créo Global",
+    name: "Créo Global",
+    code: "CRG", from: "Nov 2026", to: "Now", span: "Ongoing", path: "Senior",
+    location: "Dubai, UAE",
+    roles: [
+      { title: "Senior Design Specialist", dates: "Créo Global" },
+      { title: "Senior User Interface Designer", dates: "Dubai South Business Hub Free Zone" },
+      { title: "Senior User Interface Designer", dates: "Meydan Free Zone" }
+    ],
+    description: "Senior design and interface work across Créo Global and two Dubai free zones, Dubai South Business Hub and Meydan.",
+    logo: "Créo Global",
+    current: true
   }
 ];
 
 export function Experience() {
   const rowRef = useRef<HTMLOListElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  /** Where each pass starts, measured once per resize so scrolling never has to ask the page for its layout */
+  const stops = useRef<number[]>([]);
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
   const [distance, setDistance] = useState(0);
-  const pinRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const progress = useMotionValue(0);
-  const smoothProgress = useSpring(progress, { stiffness: 120, damping: 24 });
-  const planeLeft = useTransform(smoothProgress, (v) => `${v * 100}%`);
+  const x = useTransform(progress, (v) => (pinned ? -v * distance : 0));
+  const planeX = useTransform(progress, (v) => `${v * 100}%`);
 
-  // Track which pass leads the row, and how far along the row we are
-  useEffect(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    const onScroll = () => {
-      const items = [...row.children] as HTMLElement[];
-      const left = row.scrollLeft;
-      const max = row.scrollWidth - row.clientWidth;
-      progress.set(max > 0 ? left / max : 0);
-      let best = 0;
-      items.forEach((el, i) => { if (Math.abs(el.offsetLeft - row.offsetLeft - left) < Math.abs(items[best].offsetLeft - row.offsetLeft - left)) best = i; });
-      setActive(left >= max - 40 ? items.length - 1 : best);
-    };
-    onScroll();
-    row.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => { row.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
-  }, [progress]);
+  const track = (v: number, max: number) => {
+    progress.set(v);
+    const left = v * max;
+    let best = 0;
+    stops.current.forEach((s, i) => { if (Math.abs(s - left) < Math.abs(stops.current[best] - left)) best = i; });
+    setActive(max > 0 && left >= max - 40 ? experiences.length - 1 : best);
+  };
 
   // Desktop: pin the section and let vertical scroll drive the row sideways
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
     const measure = () => {
       const row = rowRef.current;
+      if (!row) return;
       const on = mq.matches && !reduce;
+      const items = [...row.children] as HTMLElement[];
+      const first = items[0].offsetLeft;
+      const last = items[items.length - 1];
+      stops.current = items.map((el) => el.offsetLeft - first);
       setPinned(on);
-      setDistance(on && row ? row.scrollWidth - row.clientWidth : 0);
+      if (on) row.scrollLeft = 0;
+      // Same space after the last pass as before the first one
+      setDistance(on ? Math.max(0, last.offsetLeft + last.offsetWidth + (first - row.offsetLeft) - row.offsetLeft - row.clientWidth) : 0);
     };
     measure();
-    mq.addEventListener('change', measure);
     window.addEventListener('resize', measure);
-    return () => { mq.removeEventListener('change', measure); window.removeEventListener('resize', measure); };
+    return () => window.removeEventListener('resize', measure);
   }, [reduce]);
   const { scrollYProgress } = useScroll({ target: pinRef, offset: ['start start', 'end end'] });
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+  useMotionValueEvent(scrollYProgress, 'change', (v) => { if (pinned) track(v, distance); });
+
+  // Phones (and reduced motion): the row is a normal swipeable list
+  const onSwipe = () => {
     const row = rowRef.current;
-    if (pinned && row) row.scrollLeft = v * (row.scrollWidth - row.clientWidth);
-  });
+    if (pinned || !row) return;
+    const max = row.scrollWidth - row.clientWidth;
+    track(max > 0 ? row.scrollLeft / max : 0, max);
+  };
 
   const goTo = (i: number) => {
-    const row = rowRef.current;
-    const el = row?.children[Math.max(0, Math.min(experiences.length - 1, i))] as HTMLElement | undefined;
-    if (!row || !el) return;
+    const n = Math.max(0, Math.min(experiences.length - 1, i));
+    const left = stops.current[n] ?? 0;
     const pin = pinRef.current;
     if (pinned && pin) {
-      const max = row.scrollWidth - row.clientWidth;
-      const t = max > 0 ? Math.min(1, (el.offsetLeft - row.offsetLeft) / max) : 0;
+      const t = distance > 0 ? Math.min(1, left / distance) : 0;
       scrollToSmooth(pin.getBoundingClientRect().top + window.scrollY + t * (pin.offsetHeight - window.innerHeight));
       return;
     }
-    row.scrollTo({ left: el.offsetLeft - row.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    rowRef.current?.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
   };
 
   const year = experiences[active].from.slice(-4);
@@ -190,7 +205,7 @@ export function Experience() {
   return (
     <section id="experience" className="relative bg-paper text-ink">
       <div ref={pinRef} style={{ height: pinned ? `calc(100svh + ${distance}px)` : undefined }}>
-      <div className={`relative overflow-hidden py-12 md:py-0 ${pinned ? 'sticky top-0 h-[100svh] flex flex-col justify-center pt-[84px] [@media(max-height:780px)]:justify-end [@media(max-height:780px)]:pb-2' : ''}`}>
+      <div className={`relative overflow-clip py-12 md:py-0 ${pinned ? 'sticky top-0 h-[100svh] flex flex-col justify-center pt-[84px] [@media(max-height:780px)]:justify-end [@media(max-height:780px)]:pb-2' : ''}`}>
       {/* The year of the leading pass, huge and quiet behind the row (a pseudo-element, so it stays out of the text flow) */}
       <motion.span
         key={year}
@@ -202,8 +217,8 @@ export function Experience() {
         className="absolute right-0 bottom-0 translate-y-[18%] pointer-events-none select-none font-display leading-none text-ink/[0.05] after:content-[attr(data-year)] text-[38vw] md:text-[30vw]"
       />
 
-      <div className="relative max-w-[1400px] mx-auto px-6 md:px-14 flex items-end justify-between gap-6">
-        <SectionHeader label="Experience" title="May 2018 to present" note={<span className="t-label text-ink">7 companies · 10 roles</span>} className="!mb-6 [@media(max-height:820px)]:!mb-4 flex-1" />
+      <div className="relative w-full max-w-[1400px] mx-auto px-6 md:px-14 flex items-end justify-between gap-6">
+        <SectionHeader title="Experience," muted="May 2018 to present." note={<span className="t-label text-ink">8+ years · 13 roles</span>} className="!mb-6 [@media(max-height:820px)]:!mb-4 flex-1" />
         <div className="hidden md:flex gap-3 mb-6 [@media(max-height:820px)]:mb-4 shrink-0">
           <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous role" className="w-12 h-12 rounded-full border border-ink flex items-center justify-center hover:bg-ink hover:text-white transition-colors disabled:opacity-30 disabled:pointer-events-none">
             <ArrowLeft size={18} aria-hidden="true" />
@@ -214,36 +229,39 @@ export function Experience() {
         </div>
       </div>
 
-      <ol
+      <motion.ol
         ref={rowRef}
+        onScroll={onSwipe}
+        style={{ x }}
         aria-label="Experience, oldest first"
-        className={`relative flex gap-5 md:gap-6 overflow-x-auto scroll-px-6 md:scroll-px-14 px-6 md:px-14 pt-2 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${pinned ? 'overflow-x-hidden' : 'snap-x snap-mandatory'}`}
+        className={`relative flex gap-5 md:gap-6 scroll-px-6 md:scroll-px-14 px-6 md:px-14 pt-2 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${pinned ? '' : 'overflow-x-auto snap-x snap-mandatory'}`}
       >
         {experiences.map((exp, i) => (
           <motion.li
             key={exp.company}
-            initial={reduce ? false : { opacity: 0, x: 160, rotate: 6, y: 30 }}
-            whileInView={{ opacity: 1, x: 0, rotate: 0, y: 0 }}
+            onFocus={(e) => { if (pinned && (e.target as HTMLElement).matches(':focus-visible')) goTo(i); }}
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ type: 'spring', stiffness: 120, damping: 18, delay: Math.min(i, 3) * 0.09 }}
+            transition={{ duration: 0.5, delay: Math.min(i, 3) * 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="snap-start shrink-0 flex [perspective:1200px]"
           >
             <motion.div
               className="flex"
               animate={{ opacity: i === active || reduce ? 1 : 0.92, y: i === active ? -6 : 0 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 22 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 28 }}
             >
-              <Tilt><Ticket exp={exp} index={i} total={experiences.length} /></Tilt>
+              <Tilt><Ticket exp={exp} /></Tilt>
             </motion.div>
           </motion.li>
         ))}
-      </ol>
+      </motion.ol>
 
       {/* Flight path: a plane flies along the timeline as the row moves; the dots jump to a pass */}
-      <div className="relative max-w-[1400px] mx-auto px-6 md:px-14 mt-2">
+      <div className="relative w-full max-w-[1400px] mx-auto px-6 md:px-14 mt-2">
         <div className="relative h-8">
           <div className="absolute left-3 right-3 top-1/2 border-t-2 border-dashed border-line" aria-hidden="true" />
-          <motion.div className="absolute left-3 right-3 top-1/2 h-0.5 -translate-y-1/2 bg-ink" style={{ scaleX: smoothProgress, originX: 0 }} aria-hidden="true" />
+          <motion.div className="absolute left-3 right-3 top-1/2 h-0.5 -translate-y-1/2 bg-ink" style={{ scaleX: progress, originX: 0 }} aria-hidden="true" />
           <ol className="absolute inset-0 flex items-center justify-between">
             {experiences.map((exp, i) => (
               <li key={exp.company}>
@@ -254,18 +272,14 @@ export function Experience() {
                   aria-current={i === active ? 'step' : undefined}
                   className="group w-6 h-6 flex items-center justify-center"
                 >
-                  <span className={`block rounded-full transition-all duration-300 group-hover:scale-125 ${i === active ? 'w-3.5 h-3.5 bg-accent ring-4 ring-accent/20' : i < active ? 'w-2.5 h-2.5 bg-ink' : 'w-2.5 h-2.5 bg-paper border-2 border-ink/40'}`} />
+                  <span className={`block rounded-full transition-[width,height,background-color,scale,box-shadow] duration-300 group-hover:scale-125 ${i === active ? 'w-3.5 h-3.5 bg-accent ring-4 ring-accent/20' : i < active ? 'w-2.5 h-2.5 bg-ink' : 'w-2.5 h-2.5 bg-paper border-2 border-ink/40'}`} />
                 </button>
               </li>
             ))}
           </ol>
-          <motion.span
-            aria-hidden="true"
-            className="absolute top-1/2 -translate-y-[160%] -translate-x-1/2 text-ink text-xl"
-            style={{ left: planeLeft, marginLeft: 12 }}
-          >
-            ✈
-          </motion.span>
+          <motion.div aria-hidden="true" className="absolute left-3 right-3 top-1/2 pointer-events-none" style={{ x: planeX }}>
+            <span className="absolute left-0 -translate-x-1/2 -translate-y-[160%] text-ink text-xl">✈</span>
+          </motion.div>
         </div>
       </div>
       </div>
@@ -274,17 +288,14 @@ export function Experience() {
   );
 }
 
-/** Tilts its child toward the cursor in 3D, with a soft glare that follows */
+/** Tilts its child toward the cursor in 3D */
 function Tilt({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
   const cfg = { stiffness: 220, damping: 20 };
-  const rotateY = useSpring(useTransform(px, [0, 1], [-10, 10]), cfg);
-  const rotateX = useSpring(useTransform(py, [0, 1], [8, -8]), cfg);
-  const gx = useTransform(px, (v) => `${v * 100}%`);
-  const gy = useTransform(py, (v) => `${v * 100}%`);
-  const glare = useMotionTemplate`radial-gradient(circle at ${gx} ${gy}, var(--color-line-dark), transparent 55%)`;
+  const rotateY = useSpring(useTransform(px, [0, 1], [-5, 5]), cfg);
+  const rotateX = useSpring(useTransform(py, [0, 1], [4, -4]), cfg);
   if (reduce) return <>{children}</>;
   return (
     <motion.div
@@ -300,7 +311,6 @@ function Tilt({ children }: { children: ReactNode }) {
       onPointerLeave={() => { px.set(0.5); py.set(0.5); }}
     >
       {children}
-      <motion.span aria-hidden="true" className="absolute inset-0 rounded-3xl pointer-events-none mix-blend-overlay" style={{ background: glare }} />
     </motion.div>
   );
 }
@@ -320,7 +330,7 @@ function Barcode({ seed }: { seed: string }) {
   );
 }
 
-function Ticket({ exp, index, total }: { exp: Job; index: number; total: number }) {
+function Ticket({ exp }: { exp: Job }) {
   return (
     <article className="relative h-full w-[82vw] max-w-[400px] md:w-[460px] md:max-w-none bg-white rounded-3xl overflow-hidden flex flex-col">
       {/* Stub */}
@@ -331,7 +341,6 @@ function Ticket({ exp, index, total }: { exp: Job; index: number; total: number 
           ) : (
             <span className="text-muted-dark">Boarding pass</span>
           )}
-          <span className="tabular-nums text-muted-dark">{String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}</span>
         </div>
         <div className="flex items-end justify-between gap-4 mt-5">
           <div className="min-w-0">
@@ -339,7 +348,9 @@ function Ticket({ exp, index, total }: { exp: Job; index: number; total: number 
             <p className="t-body-s text-muted-dark mt-1 truncate">{[exp.tagline, exp.location].filter(Boolean).join(" · ") || "\u00A0"}</p>
           </div>
           <div className="w-20 aspect-[16/10] bg-white rounded-xl overflow-hidden shrink-0">
-            <img src={exp.logoUrl} alt={`${exp.logo} logo`} width={476} height={312} loading="lazy" className="w-full h-full object-cover" />
+            {exp.logoUrl
+              ? <img src={exp.logoUrl} alt={`${exp.logo} logo`} width={476} height={312} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              : <span aria-hidden="true" className="w-full h-full flex items-center justify-center text-ink font-bold text-xl">{exp.name.split(' ')[0]}</span>}
           </div>
         </div>
       </header>

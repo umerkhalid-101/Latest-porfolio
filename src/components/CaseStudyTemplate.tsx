@@ -1,12 +1,12 @@
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, type LucideIcon } from 'lucide-react';
-import { useEffect, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, type CSSProperties, type ReactNode } from 'react';
 import { CaseStudyLeadership, type LeadershipContent } from './CaseStudyLeadership';
 import { scrollToImmediate } from '../lib/smoothScroll';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { nextCaseStudy } from '../caseStudyOrder';
-import { BeforeAfter, Bilingual, NextUp, Reel, type ReelContent, HeroCards, type HeroCard, Contrast, GridDemo, Projects, Showcase, Explorer, Flow, FullPage, HorizontalStory, PagesStrip, Stats, StoryBeats, Tokens, type BeforeAfterContent, type BilingualContent, type ContrastContent, type ProjectsContent, type ShowcaseContent, type ExplorerContent, type FlowContent, type FullPageContent, type PagesContent, type StatsContent, type StoryContent, type TokensContent } from './CaseStudyExtras';
+import { BeforeAfter, Bilingual, NextUp, Reel, type ReelContent, HeroCards, type HeroCard, Contrast, GridDemo, Projects, Showcase, Explorer, Flow, FullPage, HorizontalStory, PagesStrip, Screens, Stats, StoryBeats, Tokens, type BeforeAfterContent, type BilingualContent, type ContrastContent, type ProjectsContent, type ShowcaseContent, type ExplorerContent, type FlowContent, type FullPageContent, type PagesContent, type ScreensContent, type StatsContent, type StoryContent, type TokensContent } from './CaseStudyExtras';
 
 /*
  * One template for every case study, built from the Salams layout.
@@ -27,6 +27,8 @@ export interface CaseStudy {
   theme: {
     /** Hero, gap and research backgrounds */
     primary: string;
+    /** Set when the primary color is too bright for white text */
+    inkOnPrimary?: boolean;
     /** Headings and highlights on light backgrounds */
     accent: string;
     /** "Why it mattered" background */
@@ -38,7 +40,11 @@ export interface CaseStudy {
     /** Strategy background */
     tint: string;
   };
+  /** No small captions above headings, and the hero leads with one full-width screen */
+  plain?: boolean;
   roles: { label: string; value: string }[];
+  /** Small line under the hero facts, e.g. the agency the client hired */
+  credit?: string;
   /** Link to the shipped product, shown under the hero facts */
   live?: { href: string; label: string };
   /** More outbound links beside the main one, e.g. each client site, or before and after */
@@ -88,20 +94,23 @@ export interface CaseStudy {
   pages?: PagesContent;
   /** Count-up delivery numbers, shown before "Behind the work" */
   stats?: StatsContent;
-  leadership: LeadershipContent;
+  /** Large screens with a short caption each, shown right after the hero */
+  screens?: ScreensContent[];
+  /** Left out when there is nothing confirmed to say about leading the work */
+  leadership?: LeadershipContent;
   footerFacts: string[];
 }
 
 const ink = '#121115';
 
 /** Fades and rises a block into view once */
-function Reveal({ children, className = '', delay = 0, x = 0, y = 30 }: { children: ReactNode; className?: string; delay?: number; x?: number; y?: number }) {
+function Reveal({ children, className = '', delay = 0, x = 0, y = 16 }: { children: ReactNode; className?: string; delay?: number; x?: number; y?: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x, y }}
+      initial={{ opacity: 0, x: Math.min(x, 16), y: Math.min(y, 20) }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.7, delay }}
+      viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+      transition={{ duration: 0.5, delay: Math.min(delay, 0.2), ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -127,7 +136,7 @@ function Shot({ image, frame = 'phone', className = '' }: { image: CsImage; fram
     <img
       width={image.width}
       height={image.height}
-      loading="lazy"
+      loading="lazy" decoding="async"
       src={image.src}
       alt={image.alt}
       className={`w-full h-auto object-contain ${frame === 'phone' ? 'rounded-[40px] border-[8px] border-[#121115] shadow-2xl' : 'rounded-[20px] shadow-2xl'} ${className}`}
@@ -143,6 +152,8 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
   const id = (s: string) => `${data.slug}-${s}`;
   // Long names (Snapflow) get a smaller title and no overlap, so the product never covers letters
   const longTitle = data.title.length > 6;
+  // Names of several words wrap instead of running off the page
+  const wrapTitle = data.plain && data.title.length > 9;
   const vars = {
     '--cs-primary': t.primary,
     '--cs-accent': t.accent,
@@ -154,23 +165,25 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
 
 
   return (
-    <div style={vars} className="bg-[#FAF8F5] text-[#121115] min-h-screen relative font-sans selection:bg-[var(--cs-accent)] selection:text-white">
+    <div style={vars} data-ink-on-primary={t.inkOnPrimary || undefined} className="bg-[#FAF8F5] text-[#121115] min-h-screen relative font-sans selection:bg-[var(--cs-accent)] selection:text-white">
       <Header />
 
       {/* 1. Hero: same language as the homepage hero. The title sits huge, the product rises in front of it */}
       <section className="relative bg-[var(--cs-primary)] text-white overflow-hidden pt-28 md:pt-32 pb-12 md:pb-16 px-6 md:px-14" id={id('hero')}>
         <div className="max-w-[1500px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="flex items-center justify-between gap-4 t-label text-white/75"
-          >
-            <span className="flex items-center gap-2.5"><span className="w-2.5 h-2.5 rounded-full bg-white" aria-hidden="true" />Case study</span>
-            <span>{data.roles.find((r) => /year/i.test(r.label))?.value}</span>
-          </motion.div>
 
-          <h1 aria-label={data.title} className={`relative z-10 mt-4 font-display uppercase leading-[0.85] tracking-[-0.01em] ${longTitle ? 'text-[17vw] md:text-[13vw] min-[1500px]:text-[195px]' : 'text-[24vw] md:text-[18vw] min-[1500px]:text-[270px]'} flex overflow-hidden pt-[0.08em] select-none`}>
+          {wrapTitle ? (
+            <h1 aria-label={data.title} className="relative z-10 mt-4 font-display uppercase leading-[0.95] tracking-[-0.01em] text-[15vw] md:text-[10vw] min-[1500px]:text-[150px] flex flex-wrap gap-x-[0.24em] select-none">
+              {data.title.split(' ').map((w, n) => (
+                <Fragment key={n}>
+                {n > 0 && ' '}
+                <span aria-hidden="true" className="block overflow-hidden pt-[0.08em]">
+                  <motion.span className="block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1 + n * 0.08, ease: [0.16, 1, 0.3, 1] }}>{w}</motion.span>
+                </span>
+                </Fragment>
+              ))}
+            </h1>
+          ) : <h1 aria-label={data.title} className={`relative z-10 mt-4 font-display uppercase leading-[0.85] tracking-[-0.01em] ${longTitle ? 'text-[17vw] md:text-[13vw] min-[1500px]:text-[195px]' : 'text-[24vw] md:text-[18vw] min-[1500px]:text-[270px]'} flex overflow-hidden pt-[0.08em] select-none`}>
             {data.title.split('').map((c, i) => (
               <motion.span
                 key={i}
@@ -178,28 +191,40 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
                 className="block"
                 initial={{ y: '110%' }}
                 animate={{ y: 0 }}
-                transition={{ duration: 1, delay: 0.25 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.8, delay: 0.1 + i * 0.03, ease: [0.16, 1, 0.3, 1] }}
               >
                 {c === ' ' ? '\u00A0' : c}
               </motion.span>
             ))}
-          </h1>
+          </h1>}
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end mt-6 lg:mt-0">
+          {data.plain && data.heroImage && (
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 md:mt-8"
+            >
+              <img width={data.heroImage.width} height={data.heroImage.height} fetchPriority="high" src={data.heroImage.src} alt={data.heroImage.alt} className="w-full h-auto rounded-[20px] md:rounded-[24px] border border-white/10 select-none" />
+            </motion.div>
+          )}
+
+          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 ${data.plain ? 'mt-10 md:mt-14' : 'items-end mt-6 lg:mt-0'}`}>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-30 lg:col-span-5 order-2 lg:order-1 space-y-8"
+              transition={{ delay: 0.35, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className={`relative z-30 order-2 lg:order-1 ${data.plain ? 'lg:col-span-12 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14' : 'lg:col-span-5 space-y-8 lg:pt-10'}`}
             >
-              <p className="t-body-l text-white/90">{data.tagline}</p>
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/25 pt-6">
+              <p className="t-body-l text-white">{data.tagline}</p>
+              <dl className={`grid grid-cols-2 gap-x-6 gap-y-5 ${data.plain ? '' : 'border-t border-white/25 pt-6'}`}>
                 {data.roles.map((r) => (
                   <div key={r.label}>
-                    <dt className="t-label text-white/65">{r.label}</dt>
+                    <dt className="t-label text-white/85">{r.label}</dt>
                     <dd className="t-heading mt-1">{r.value}</dd>
                   </div>
                 ))}
+                {data.credit && <div className="col-span-2 t-body-s text-white/75">{data.credit}</div>}
               </dl>
               {(data.live || data.links) && (
                 <div className="flex flex-wrap items-center gap-3">
@@ -243,11 +268,11 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
                 <HeroCards cards={data.heroCards} />
               </motion.div>
             )}
-            {!data.heroCards && data.heroImage && (
+            {!data.plain && !data.heroCards && data.heroImage && (
               <motion.div
-                initial={{ opacity: 0, y: 80 }}
+                initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ type: 'spring', stiffness: 70, damping: 16, delay: 0.55 }}
+                transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 className={`relative z-20 lg:col-span-7 order-1 lg:order-2 ${longTitle ? '' : 'lg:-mt-[11vw] min-[1500px]:-mt-[160px]'} flex justify-center lg:justify-end`}
               >
                 <img width={data.heroImage.width} height={data.heroImage.height} fetchPriority="high" src={data.heroImage.src} alt={data.heroImage.alt} style={{ scale: data.heroScale ?? 1 }} className="w-full max-w-[720px] h-auto max-h-[62svh] object-contain drop-shadow-2xl select-none" />
@@ -257,12 +282,13 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
         </div>
       </section>
 
+      {data.screens?.map((s, i) => <Screens key={s.title} data={s} id={id(`screens-${i + 1}`)} />)}
+
       {/* 2. Context */}
       {data.context && (
         <section className="py-24 px-6 max-w-7xl mx-auto" id={id('context')}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
             <Reveal className={`${data.context.highlights ? 'lg:col-span-7' : 'lg:col-span-9'} space-y-6`}>
-              <span className="text-[var(--cs-accent)] text-xs font-bold uppercase tracking-widest block">// CONTEXT</span>
               <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none">{data.context.title}</h2>
               <div className="space-y-6 text-[#121115]/80 text-base md:text-lg leading-relaxed">{data.context.body}</div>
             </Reveal>
@@ -270,7 +296,6 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
               <Reveal delay={0.15} y={40} className="lg:col-span-5 space-y-4 flex flex-col justify-center">
                 {data.context.highlights.map((h, i) => (
                   <div key={i} className="bg-[var(--cs-cream)] border border-[#121115]/10 rounded-2xl p-6 relative overflow-hidden">
-                    <div className="absolute top-0 left-0 w-1.5 h-full bg-[var(--cs-accent)]" />
                     <p className="text-sm md:text-base leading-relaxed">{h}</p>
                   </div>
                 ))}
@@ -292,15 +317,15 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
         <section className="py-24 px-6 bg-white border-t border-b border-[#121115]/5">
           <div className="max-w-7xl mx-auto space-y-16">
             <Reveal y={20} className="text-center">
-              <h2 className="text-2xl md:text-4xl font-medium text-[var(--cs-accent)] tracking-tight">What problem was I solving?</h2>
+              <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none text-balance">What problem was I solving?</h2>
             </Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               {data.problem.image && (
                 <Reveal y={0} className="lg:col-span-6 flex justify-center">
-                  <img width={data.problem.image.width} height={data.problem.image.height} loading="lazy" src={data.problem.image.src} alt={data.problem.image.alt} className="w-full max-w-lg h-auto object-contain select-none" />
+                  <img width={data.problem.image.width} height={data.problem.image.height} loading="lazy" decoding="async" src={data.problem.image.src} alt={data.problem.image.alt} className="w-full max-w-lg h-auto object-contain select-none" />
                 </Reveal>
               )}
-              <Reveal x={30} y={0} delay={0.15} className={`${data.problem.image ? 'lg:col-span-6' : 'lg:col-span-8 lg:col-start-3'} space-y-12`}>
+              <Reveal x={30} y={0} delay={0.15} className={data.problem.image ? 'lg:col-span-6 space-y-12' : 'lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14'}>
                 {data.problem.questions.map((q) => (
                   <div key={q.q} className="space-y-4">
                     <h3 className="text-xl md:text-2xl font-semibold text-[var(--cs-accent)] leading-snug">{q.q}</h3>
@@ -360,18 +385,17 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
         <section className="py-24 md:py-32 px-6 bg-[#FFFCF8]" id={id('problem-space')}>
           <div className="max-w-7xl mx-auto">
             <Reveal x={-20} y={0} className="mb-20">
-              <h2 className="text-3xl md:text-[40px] font-medium tracking-tight">{data.problemSpacesTitle ?? 'Delving deeper into the problem space.'}</h2>
+              <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none text-balance">{data.problemSpacesTitle ?? 'The questions behind the problem.'}</h2>
             </Reveal>
             <div className={`grid grid-cols-1 gap-12 md:gap-16 ${data.problemSpaces.length === 2 ? 'md:grid-cols-2' : data.problemSpaces.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
               {data.problemSpaces.map((p, i) => (
                 <Reveal key={p.title} delay={0.1 * (i + 1)} className="space-y-8 flex flex-col">
                   <div className="flex items-center gap-4">
-                    <span className="text-[var(--cs-accent)] text-sm font-semibold tracking-wider uppercase whitespace-nowrap">{data.problemSpaceLabel ?? 'Problem space'} {String(i + 1).padStart(2, '0')}</span>
                     {i < data.problemSpaces!.length - 1 && <span className="h-px bg-[#121115]/10 flex-grow hidden md:block" />}
                   </div>
                   {p.image && (
                     <div className={`${p.image.width > p.image.height ? 'w-full max-w-[320px] rounded-2xl overflow-hidden' : 'w-40 h-40 md:w-44 md:h-44'} flex items-center justify-center md:justify-start hover:scale-105 transition-transform duration-300`}>
-                      <img width={p.image.width} height={p.image.height} loading="lazy" src={p.image.src} alt={p.image.alt} className="max-w-full max-h-full object-contain" />
+                      <img width={p.image.width} height={p.image.height} loading="lazy" decoding="async" src={p.image.src} alt={p.image.alt} className="max-w-full max-h-full object-contain" />
                     </div>
                   )}
                   <div className="space-y-6">
@@ -395,7 +419,7 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
               <div className="text-white font-serif text-6xl md:text-8xl lg:text-[9rem] font-bold tracking-tight select-none leading-none pt-4">{data.title}.</div>
             </div>
             {data.gap.image && (
-              <img width={data.gap.image.width} height={data.gap.image.height} loading="lazy" src={data.gap.image.src} alt={data.gap.image.alt} className="w-full h-auto max-w-4xl mx-auto mt-12 object-contain select-none" />
+              <img width={data.gap.image.width} height={data.gap.image.height} loading="lazy" decoding="async" src={data.gap.image.src} alt={data.gap.image.alt} className="w-full h-auto max-w-4xl mx-auto mt-12 object-contain select-none" />
             )}
           </Reveal>
         </section>
@@ -411,7 +435,7 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
             <div className={`grid grid-cols-1 gap-12 lg:gap-16 pt-8 justify-items-center ${data.strategy.screens.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
               {data.strategy.screens.map((s, i) => (
                 <Reveal key={s.image.src} y={40} delay={0.1 * (i + 1)} className={`space-y-6 flex flex-col items-center md:items-start ${data.strategy!.wide ? 'max-w-[380px]' : 'max-w-[280px]'}`}>
-                  <img width={s.image.width} height={s.image.height} loading="lazy" src={s.image.src} alt={s.image.alt} className="w-full h-auto object-contain rounded-[40px] shadow-2xl hover:scale-[1.03] transition-transform duration-500" />
+                  <img width={s.image.width} height={s.image.height} loading="lazy" decoding="async" src={s.image.src} alt={s.image.alt} className="w-full h-auto object-contain rounded-[40px] shadow-2xl hover:scale-[1.03] transition-transform duration-500" />
                   <p className="text-sm md:text-base leading-relaxed">{s.caption}</p>
                 </Reveal>
               ))}
@@ -430,7 +454,7 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
             </Reveal>
             {data.research.image && (
               <Reveal x={30} y={0} delay={0.15} className="lg:col-span-6 flex justify-center lg:justify-end">
-                <img width={data.research.image.width} height={data.research.image.height} loading="lazy" src={data.research.image.src} alt={data.research.image.alt} className="w-full max-w-[560px] h-auto object-contain rounded-[24px] shadow-2xl" />
+                <img width={data.research.image.width} height={data.research.image.height} loading="lazy" decoding="async" src={data.research.image.src} alt={data.research.image.alt} className="w-full max-w-[560px] h-auto object-contain rounded-[24px] shadow-2xl" />
               </Reveal>
             )}
           </div>
@@ -442,7 +466,7 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
         <section className={`grid grid-cols-1 border-t border-[#121115]/10 ${data.synthesis.quote ? 'md:grid-cols-2' : ''}`} id={id('synthesis')}>
           <Reveal x={-30} y={0} className="bg-white py-20 px-8 md:px-16 lg:px-24 flex flex-col justify-center">
             <div className="space-y-10 max-w-xl">
-              <h2 className="text-2xl md:text-3xl font-medium tracking-tight text-[#0F55A8]">Observation to Insights</h2>
+              <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none text-balance">What the research showed</h2>
               <div className="space-y-6">
                 <span className="text-[var(--cs-accent)] text-lg font-bold tracking-tight block">{data.synthesis.label}</span>
                 <h3 className="text-xl md:text-2xl font-bold leading-snug">{data.synthesis.title}</h3>
@@ -471,7 +495,7 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
             </Reveal>
             {data.insights.image && (
               <Reveal y={0} delay={0.15} className="lg:col-span-7 flex justify-center lg:justify-end">
-                <img width={data.insights.image.width} height={data.insights.image.height} loading="lazy" src={data.insights.image.src} alt={data.insights.image.alt} className="w-full max-w-[680px] h-auto object-contain rounded-[24px] shadow-xl" />
+                <img width={data.insights.image.width} height={data.insights.image.height} loading="lazy" decoding="async" src={data.insights.image.src} alt={data.insights.image.alt} className="w-full max-w-[680px] h-auto object-contain rounded-[24px] shadow-xl" />
               </Reveal>
             )}
           </div>
@@ -483,14 +507,14 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
         <section className="bg-white py-24 md:py-32 px-6 md:px-12 border-t border-[#121115]/10" id={id('ethos')}>
           <div className="max-w-7xl mx-auto space-y-16 md:space-y-24">
             <Reveal y={20}>
-              <h2 className="text-3xl md:text-[40px] font-semibold tracking-tight leading-tight">{data.ethos.title}</h2>
+              <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none text-balance">{data.ethos.title}</h2>
             </Reveal>
             <div className={`grid grid-cols-1 gap-12 md:gap-16 lg:gap-20 ${data.ethos.principles.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
               {data.ethos.principles.map((p, i) => (
                 <Reveal key={p.title} y={40} delay={0.1 * (i + 1)} className="space-y-8 flex flex-col items-start">
                   {(p.icon || p.image) && (
                     <div className="w-[140px] h-[140px] rounded-full bg-[#FAF8F5] flex items-center justify-center">
-                      {p.icon ? <p.icon aria-hidden="true" size={64} strokeWidth={1.5} className="text-[var(--cs-accent)]" /> : <img width={p.image!.width} height={p.image!.height} loading="lazy" src={p.image!.src} alt={p.image!.alt} className="w-[84px] h-[84px] object-contain" />}
+                      {p.icon ? <p.icon aria-hidden="true" size={64} strokeWidth={1.5} className="text-[var(--cs-accent)]" /> : <img width={p.image!.width} height={p.image!.height} loading="lazy" decoding="async" src={p.image!.src} alt={p.image!.alt} className="w-[84px] h-[84px] object-contain" />}
                     </div>
                   )}
                   <div className="space-y-4">
@@ -509,8 +533,7 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
         <section className="py-24 px-6 bg-[#FAF8F5] border-t border-[#121115]/5" id={id('solutions')}>
           <div className="max-w-7xl mx-auto space-y-32">
             <div className="text-center max-w-2xl mx-auto space-y-4">
-              <span className="text-[var(--cs-accent)] text-xs font-bold uppercase tracking-widest block">// DELIVERABLES</span>
-              <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter">Detailed Solution</h2>
+              <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none text-balance">What I designed</h2>
             </div>
             {data.solutions.modules.map((m, i) => {
               const flip = i % 2 === 1;
@@ -518,7 +541,6 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
               return (
                 <Reveal key={m.title} y={40} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                   <div className={`${m.image ? 'lg:col-span-6' : 'lg:col-span-8'} space-y-6 ${flip && m.image ? 'lg:order-2' : ''}`}>
-                    <span className="text-[var(--cs-accent)] text-xs font-mono font-bold uppercase tracking-wider block">// {m.tag}</span>
                     <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tight">{m.title}</h3>
                     <div className="space-y-4 text-sm md:text-base text-[#121115]/80 leading-relaxed">{m.body}</div>
                   </div>
@@ -545,8 +567,7 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
         <section className="bg-[var(--cs-highlight)] text-[#121115] py-24 px-6 md:px-12 border-t border-[#121115]/10" id={id('design-system')}>
           <div className="max-w-5xl mx-auto space-y-16">
             <div className="space-y-6">
-              <span className="text-xs font-bold uppercase tracking-widest block">// DESIGN INFRASTRUCTURE</span>
-              <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-tight">{data.designSystem.title}</h2>
+              <h2 className="text-3xl md:text-5xl font-extrabold uppercase tracking-tight leading-none text-balance">{data.designSystem.title}</h2>
               <div className="text-base md:text-xl font-medium max-w-3xl leading-relaxed">{data.designSystem.body}</div>
             </div>
             {data.designSystem.chips && (
@@ -560,7 +581,7 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
               <div className={data.designSystem.grid ? 'grid grid-cols-1 md:grid-cols-3 gap-6' : 'space-y-8 md:space-y-12'}>
                 {data.designSystem.images.map((img, i) => (
                   <Reveal key={img.src} delay={i * 0.1} className="w-full rounded-[24px] md:rounded-[40px] overflow-hidden shadow-xl border border-[#121115]/10">
-                    <img width={img.width} height={img.height} loading="lazy" src={img.src} alt={img.alt} className="w-full h-auto object-contain select-none bg-white" />
+                    <img width={img.width} height={img.height} loading="lazy" decoding="async" src={img.src} alt={img.alt} className="w-full h-auto object-contain select-none bg-white" />
                   </Reveal>
                 ))}
               </div>
@@ -569,14 +590,15 @@ export function CaseStudyTemplate({ data, onClose, onOpen }: { data: CaseStudy; 
         </section>
       )}
 
-      {data.stats && <Stats data={data.stats} id={id('stats')} />}
+      {data.stats && <Stats data={data.stats} id={id('stats')} plain={data.plain} />}
 
-      <CaseStudyLeadership content={data.leadership} accent={t.accent} />
+      {data.leadership && <CaseStudyLeadership content={data.leadership} accent={t.accent} />}
 
       <NextUp
-        next={{ slug: next.slug, title: next.title, tagline: next.tagline, image: next.heroImage, color: next.theme.primary }}
+        next={{ slug: next.slug, title: next.title, tagline: next.tagline, image: next.heroImage, color: next.theme.primary, ink: next.theme.inkOnPrimary }}
         onHome={onClose}
         onOpen={onOpen}
+        plain={data.plain}
       />
 
       <Footer />
