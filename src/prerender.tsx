@@ -17,13 +17,18 @@ import { Footer } from './components/Footer';
 import { CaseStudyTemplate } from './components/CaseStudyTemplate';
 import { salams, zewards, mblm, juno, unita, snapflow, docsalot } from './caseStudyData';
 import { AGENCY_SLUGS, agencyCaseStudies } from './agencyCaseStudies';
+import { ARTICLE_PAGES } from './articles';
 import { MARQUEE_ITEMS } from './data/marquee';
 
-export type Route = 'home' | 'all' | 'salams' | 'zewards' | 'unita' | 'mblm' | 'juno' | 'snapflow' | 'docsalot' | (typeof AGENCY_SLUGS)[number];
+export type Route = 'home' | 'all' | 'salams' | 'zewards' | 'unita' | 'mblm' | 'juno' | 'snapflow' | 'docsalot' | (typeof AGENCY_SLUGS)[number] | `articles/${string}`;
 
 const noop = () => {};
 
 function page(route: Route) {
+  if (route.startsWith('articles/')) {
+    const Article = ARTICLE_PAGES[route.slice('articles/'.length)];
+    return <><Header /><Article /><Footer /></>;
+  }
   const agency = agencyCaseStudies.find((c) => c.slug === route);
   if (agency) return <CaseStudyTemplate data={agency} onClose={noop} />;
   switch (route) {

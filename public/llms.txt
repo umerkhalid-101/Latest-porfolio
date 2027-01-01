@@ -45,6 +45,9 @@
 - [Dubai Municipality](https://www.umerkhalid.co/dubai-municipality-casestudy): Travel through eight eras of Dubai. Take your photo in the old city. Then send an idea for its future to a giant LED wall. Three connected experiences for Dubai Municipality’s stand at GITEX 2026. Agency: PurpleGlo.
 - [Path 2 A2RL STEM](https://www.umerkhalid.co/a2rl-stem-casestudy): Ten touchscreen flows for Path 2 A2RL, a STEM program for students and families. Visitors tap a passport, get a hello by name, then explore drones, robotics, electric racing, a lunar rover and an underwater robot. Agency: PurpleGlo.
 
+## Articles
+- [Arabic UI design: what flips and what stays](https://www.umerkhalid.co/articles/arabic-ui-design): a practical guide to right-to-left layout, type, forms and code, with the same screens in English and Arabic.
+
 ## Freelance projects
 Cayano, Break Thirty, Beyondhut, Folionomics, Rivas Pro Detail, and Hims.
 

@@ -53,6 +53,7 @@ const columns = [
       { label: 'How I lead', href: '/#how-i-lead' },
       { label: 'Experience', href: '/#experience' },
       { label: 'Skills', href: '/#skills' },
+      { label: 'Arabic UI guide', href: '/articles/arabic-ui-design' },
       { label: 'Contact', href: '/#contact' },
     ],
   },

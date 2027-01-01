@@ -24,6 +24,7 @@ import { CustomCursor } from './components/CustomCursor';
 import { CalendlyBadge } from './components/CalendlyBadge';
 import { NotFound } from './components/NotFound';
 import { MARQUEE_ITEMS } from './data/marquee';
+import { ARTICLES, ARTICLE_PAGES } from './articles';
 
 const SITE = 'https://www.umerkhalid.co';
 
@@ -119,10 +120,12 @@ const KNOWN_PATHS = new Set(['', '/index', '/case-studies', '/unita-casestudy', 
 
 const isAllCaseStudies = () => slugFromLocation() === null && /^\/case-studies(\.html|\/)?$/.test(window.location.pathname);
 
+const articleFromLocation = () => ARTICLES.find((a) => window.location.pathname.replace(/(\.html|\/)$/, '') === `/articles/${a.slug}`) ?? null;
+
 // Vercel rewrites every unknown path to the app, so the app decides what's a 404
 function isNotFound() {
   const path = window.location.pathname.replace(/\/+$/, '').replace(/\.html$/, '');
-  return !KNOWN_PATHS.has(path) && slugFromLocation() === null;
+  return !KNOWN_PATHS.has(path) && slugFromLocation() === null && articleFromLocation() === null;
 }
 
 // A hello for anyone who opens dev tools
@@ -144,6 +147,7 @@ function setMeta(selector: string, attr: string, value: string) {
 export default function App() {
   const [activeCaseStudy, setActiveCaseStudy] = useState<Slug | null>(slugFromLocation);
   const [showAll, setShowAll] = useState(isAllCaseStudies);
+  const [article, setArticle] = useState(articleFromLocation);
   const [notFound, setNotFound] = useState(isNotFound);
 
   useEffect(greetInConsole, []);
@@ -186,6 +190,7 @@ export default function App() {
     const handleLocationChange = () => {
       setActiveCaseStudy(slugFromLocation());
       setShowAll(isAllCaseStudies());
+      setArticle(articleFromLocation());
       setNotFound(isNotFound());
     };
     window.addEventListener('popstate', handleLocationChange);
@@ -204,7 +209,9 @@ export default function App() {
       document.head.appendChild(robots);
       return;
     }
-    const meta = pageMeta[activeCaseStudy ?? (showAll ? 'all' : 'home')];
+    const meta = article
+      ? { title: article.title, description: article.description, image: SITE + article.image, path: `/articles/${article.slug}` }
+      : pageMeta[activeCaseStudy ?? (showAll ? 'all' : 'home')];
     document.title = meta.title;
     setMeta('meta[name="description"]', 'content', meta.description);
     setMeta('meta[property="og:title"]', 'content', meta.title);
@@ -215,7 +222,7 @@ export default function App() {
     setMeta('meta[name="twitter:description"]', 'content', meta.description);
     setMeta('meta[name="twitter:image"]', 'content', meta.image);
     setMeta('link[rel="canonical"]', 'href', SITE + meta.path);
-  }, [activeCaseStudy, showAll, notFound]);
+  }, [activeCaseStudy, showAll, article, notFound]);
 
   const openCaseStudy = (slug: string) => {
     window.history.pushState(null, '', `/${slug}-casestudy`);
@@ -229,6 +236,7 @@ export default function App() {
     setShowAll(true);
   };
 
+  const ArticlePage = article && ARTICLE_PAGES[article.slug];
   const agency = agencyCaseStudies.find((c) => c.slug === activeCaseStudy);
   const caseStudy =
     activeCaseStudy === 'salams' ? <CaseStudyTemplate data={salams} onClose={openAll} onOpen={openCaseStudy} /> :
@@ -253,6 +261,12 @@ export default function App() {
             {notFound ? (
               <motion.div key="not-found" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <NotFound />
+              </motion.div>
+            ) : ArticlePage ? (
+              <motion.div key={`article-${article.slug}`} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.25, ease: 'easeOut' } }} exit={{ opacity: 0 }}>
+                <Header />
+                <ArticlePage />
+                <Footer />
               </motion.div>
             ) : caseStudy ? (
               <motion.div

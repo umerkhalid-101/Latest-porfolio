@@ -22,6 +22,7 @@ const pages = {
   'duroor-casestudy.html': 'duroor',
   'dubai-municipality-casestudy.html': 'dubai-municipality',
   'a2rl-stem-casestudy.html': 'a2rl-stem',
+  'articles/arabic-ui-design.html': 'articles/arabic-ui-design',
 };
 
 // Animations render their starting frame (hidden, offset). Drop those inline styles

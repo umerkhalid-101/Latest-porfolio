@@ -108,6 +108,14 @@
       "destination": "/a2rl-stem-casestudy.html"
     },
     {
+      "source": "/articles/arabic-ui-design",
+      "destination": "/articles/arabic-ui-design.html"
+    },
+    {
+      "source": "/articles/arabic-ui-design/",
+      "destination": "/articles/arabic-ui-design.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

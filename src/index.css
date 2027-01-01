@@ -140,3 +140,18 @@ body {
 [data-ink-on-primary] .bg-\[var\(--cs-primary\)\] .t-display-m[class*="text-white/65"] {
   color: rgb(18 17 21 / 0.72);
 }
+
+/* Running text inside an article */
+.article-prose { font-size: 18px; line-height: 1.65; max-width: 62ch; }
+.article-prose > * + * { margin-top: 1.1em; }
+.article-prose li + li { margin-top: 0.8em; }
+.article-prose ul { list-style: disc; padding-inline-start: 1.15em; }
+.article-prose li::marker { color: var(--color-muted); }
+.article-prose a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.article-prose a:hover { text-decoration-thickness: 2px; }
+.article-prose ul.article-checks { list-style: none; padding: 0; }
+.article-checks li { position: relative; padding-inline-start: 2.1em; }
+.article-checks li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.3em; width: 1.15em; height: 1.15em; border: 2px solid var(--color-ink); border-radius: 5px; }
+@media (max-width: 767px) { .article-prose { font-size: 17px; } }
+.article-prose [lang="ar"] { font-size: 1.15em; }
+article [lang="ar"] { font-family: "IBM Plex Sans Arabic", var(--font-sans); }

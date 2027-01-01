@@ -28,6 +28,7 @@ export default defineConfig(() => {
           'duroor-casestudy': path.resolve(__dirname, 'duroor-casestudy.html'),
           'dubai-municipality-casestudy': path.resolve(__dirname, 'dubai-municipality-casestudy.html'),
           'a2rl-stem-casestudy': path.resolve(__dirname, 'a2rl-stem-casestudy.html'),
+          'articles/arabic-ui-design': path.resolve(__dirname, 'articles/arabic-ui-design.html'),
         },
       },
     },

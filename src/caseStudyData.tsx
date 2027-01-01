@@ -381,7 +381,7 @@ export const mblm: CaseStudy = {
   },
   bilingual: {
     title: 'Every screen, designed twice.',
-    intro: <p>In the UAE, Arabic isn't a translation layer. It reads right to left, often runs longer, and needs its own type rhythm. I designed key templates in both languages from the start, guided by three rules.</p>,
+    intro: <p>In the UAE, Arabic isn't a translation layer. It reads right to left, often runs longer, and needs its own type rhythm. I designed key templates in both languages from the start, guided by three rules. <a href="/articles/arabic-ui-design" className="text-white underline underline-offset-4">Read my Arabic UI design guide</a>.</p>,
     rules: [
       { demo: 'mirror', title: 'Mirror the layout, not just the text', text: 'Navigation, progress, and arrows follow reading direction, so the Arabic experience feels native rather than flipped.' },
       { demo: 'length', title: 'Size for the longer language', text: 'Buttons, tabs, and headings are sized for whichever language runs longer, so nothing breaks after translation.' },
